@@ -13,6 +13,9 @@ const medicao = { fase: "medicao" };
 
 export const options = {
   summaryTrendStats: ["avg", "min", "med", "p(90)", "p(95)", "p(99)", "max"],
+  // A preparação (barbeiros, clientes e massa) não entra na medição. Com muitos VUs e cotas
+  // pequenas de CPU ela pode passar dos 60 s padrão do k6; SETUP_TIMEOUT permite aumentar.
+  setupTimeout: __ENV.SETUP_TIMEOUT || "60s",
   scenarios: mode === "read"
     ? {
         leitura: {

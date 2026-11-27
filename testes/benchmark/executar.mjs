@@ -49,7 +49,7 @@ const repeticoes = Number(process.env.REPETICOES || 5);
 const aquecimento = process.env.AQUECIMENTO ?? "15s";
 const carimbo = new Date().toISOString().replace(/[:.]/g, "-");
 const saida = resolve(process.env.SAIDA || join(aqui, "resultados", carimbo));
-const repassar = ["DURATION", "VUS", "MAX_VUS", "RATE", "START_RATE", "TARGET_RATE", "MASSA", "HORARIO"];
+const repassar = ["DURATION", "VUS", "MAX_VUS", "RATE", "START_RATE", "TARGET_RATE", "MASSA", "HORARIO", "SETUP_TIMEOUT"];
 // Porta publicada no host (padrão 8080, SPEC 5.1). Repassada ao docker compose pelo ambiente.
 const porta = process.env.PORTA || "8080";
 process.env.PORTA = porta;

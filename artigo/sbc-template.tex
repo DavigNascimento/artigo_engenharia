@@ -2,6 +2,7 @@
 
 \usepackage{sbc-template}
 \usepackage{graphicx,url}
+\usepackage{booktabs}
 \usepackage[utf8]{inputenc}
 \usepackage[brazil]{babel}
 
@@ -50,8 +51,6 @@ De forma geral, a arquitetura de software pode ser entendida como o conjunto de 
 
 A necessidade de uma arquitetura bem definida, contudo, manifesta-se de forma diferente conforme o ambiente em que o software é desenvolvido. Em projetos pequenos, como trabalhos acadêmicos, protótipos e produtos de empresas em estágio inicial, a prioridade costuma ser entregar funcionalidades rapidamente com uma equipe reduzida; nesse cenário, uma arquitetura simples, fácil de desenvolver, testar e implantar, tende a ser a mais vantajosa \cite{ciriano:2025}. Em organizações maiores, com vários times trabalhando sobre o mesmo produto, a arquitetura passa a ser também um instrumento de coordenação, pois define as fronteiras e as interfaces entre as partes do sistema e permite que cada time evolua a sua parte com menos interferência dos demais. Não por acaso, a Lei de Conway afirma que as organizações tendem a produzir sistemas cuja estrutura reflete a sua própria estrutura de comunicação \cite{conway:1968,valente:2020}. Já em sistemas expostos a grandes volumes de acesso, como lojas virtuais e plataformas de \textit{streaming}, a arquitetura precisa garantir escalabilidade e disponibilidade, de modo que um pico de uso ou a falha de um componente não interrompa todo o serviço \cite{newman:2015}. Por fim, em sistemas de longa duração, a ausência de uma organização clara favorece a chamada erosão arquitetural: alterações sucessivas que violam a estrutura original tornam o software cada vez mais frágil e custoso de manter \cite{perry:1992}.
 
-Um episódio histórico ilustra como as decisões arquiteturais podem levar anos para revelar suas consequências. Em 1992, Andrew Tanenbaum e Linus Torvalds debateram publicamente a arquitetura do recém-criado Linux, que seguia um modelo monolítico, no qual todas as funções do sistema operacional são implementadas em um único executável. Tanenbaum defendia uma arquitetura de \textit{microkernel}, em que apenas as funções mais básicas permanecem no núcleo e as demais são executadas como processos independentes. Quase duas décadas depois, o próprio Torvalds reconheceu que o \textit{kernel} havia se tornado grande e inchado, e que cada nova funcionalidade piorava esse cenário \cite{valente:2020}.
-
 \subsection{Monolito e microsserviços}
 
 Entre as diversas formas de organizar um sistema, duas abordagens se destacam atualmente: a arquitetura monolítica e a arquitetura de microsserviços \cite{borges:2025}. Na arquitetura monolítica, ilustrada na Figura~\ref{fig:monolito}, todas as funcionalidades da aplicação (interface, regras de negócio e acesso a dados) são desenvolvidas, testadas e implantadas como uma única unidade \cite{ciriano:2025}. Isso não significa que o código esteja desorganizado: um monolito pode, e deve, ser dividido internamente em módulos bem definidos. O que o caracteriza é o seu comportamento em tempo de execução, já que todos os módulos são executados pelo sistema operacional como um único processo, compartilhando o mesmo espaço de memória e, normalmente, o mesmo banco de dados \cite{valente:2020}. Dessa forma, a comunicação entre os módulos ocorre por meio de simples chamadas de função, com latência mínima, e operações que envolvem vários módulos podem ser protegidas por uma única transação no banco de dados. Por outro lado, qualquer alteração, por menor que seja, exige gerar e implantar novamente a aplicação inteira; e, quando apenas uma funcionalidade enfrenta alta demanda, a única forma de escalar o sistema é replicá-lo por completo \cite{ciriano:2025}.
@@ -59,7 +58,7 @@ Entre as diversas formas de organizar um sistema, duas abordagens se destacam at
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=.6\textwidth]{figuras/monolito.png}
+\includegraphics[width=.4\textwidth]{figuras/monolito.png}
 \caption{Arquitetura monolítica: os módulos da aplicação são executados em um único processo e compartilham o mesmo banco de dados.}
 \label{fig:monolito}
 \end{figure}
@@ -69,7 +68,7 @@ Na arquitetura de microsserviços, ilustrada na Figura~\ref{fig:microsservicos},
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=.8\textwidth]{figuras/microsservicos.png}
+\includegraphics[width=.55\textwidth]{figuras/microsservicos.png}
 \caption{Arquitetura de microsserviços: cada serviço é executado em um processo próprio, possui o seu banco de dados e se comunica com os demais pela rede.}
 \label{fig:microsservicos}
 \end{figure}
@@ -86,115 +85,167 @@ A adoção desse estilo só se tornou viável com a evolução da infraestrutura
 
 \subsection{Objetivo do trabalho}
 
-Diante desse cenário, nenhuma das duas abordagens é universalmente superior: cada uma apresenta características, vantagens e limitações que devem ser consideradas de acordo com os requisitos do projeto, a experiência da equipe e os recursos disponíveis \cite{borges:2025}. Para quem está iniciando no desenvolvimento de software, porém, essas diferenças costumam ser apresentadas apenas de forma conceitual, o que dificulta perceber o seu impacto concreto.
+Diante desse cenário, nenhuma das duas abordagens é universalmente superior: cada uma apresenta vantagens e limitações que dependem dos requisitos do projeto, da experiência da equipe e dos recursos disponíveis \cite{borges:2025}. Para quem está começando, porém, essas diferenças costumam ser apresentadas apenas de forma conceitual. Este artigo busca mostrá-las na prática: uma mesma aplicação de agendamento para uma barbearia foi desenvolvida nas duas arquiteturas, com os mesmos requisitos, a mesma interface HTTP e a mesma pilha de tecnologias, e as duas versões foram comparadas por meio de uma mesma suíte de testes de aceitação e de \textit{benchmarks}.
 
-Este artigo tem como objetivo apresentar e comparar as arquiteturas monolítica e de microsserviços de forma introdutória e prática. Para isso, uma mesma aplicação de agendamento para uma barbearia foi desenvolvida nas duas arquiteturas, atendendo aos mesmos requisitos, expondo a mesma interface HTTP e utilizando a mesma pilha de tecnologias, de modo que apenas a arquitetura varie entre as implementações. A comparação é realizada por meio de uma mesma suíte de testes de aceitação e de \textit{benchmarks} executados sobre as duas versões, buscando identificar as diferenças práticas entre elas e contribuir para a compreensão dos fatores envolvidos na escolha de uma arquitetura.
+\section{Metodologia}\label{sec:metodologia}
 
-\section{General Information}
+O estudo foi conduzido como um experimento comparativo: uma mesma aplicação foi implementada como monolito e como microsserviços, e as duas versões passaram pelos mesmos testes funcionais e pelas mesmas medições de desempenho. A preocupação que guiou o trabalho foi fazer da arquitetura a única diferença relevante entre elas. Se cada versão usasse uma linguagem, ou se uma delas tivesse mais memória à disposição, não haveria como saber o que de fato provocou as diferenças medidas.
 
-All full papers and posters (short papers) submitted to some SBC conference,
-including any supporting documents, should be written in English or in
-Portuguese. The format paper should be A4 with single column, 3.5 cm for upper
-margin, 2.5 cm for bottom margin and 3.0 cm for lateral margins, without
-headers or footers. The main font must be Times, 12 point nominal size, with 6
-points of space before each paragraph. Page numbers must be suppressed.
+\subsection{A aplicação de estudo}
 
-Full papers must respect the page limits defined by the conference.
-Conferences that publish just abstracts ask for \textbf{one}-page texts.
+O estudo de caso foi um sistema de agendamento para uma barbearia, um domínio fácil de entender, mas com regras suficientes para ir além de um simples cadastro. Os requisitos vieram do documento produzido pelo grupo na primeira etapa da disciplina, com 28 requisitos funcionais e 6 não funcionais, acrescidos de outros quatro: verificação de saúde da aplicação, logins separados para clientes e para a barbearia, cálculo do lucro e horário de funcionamento configurável. O cliente só agenda de terça a sábado, com 1 a 30 dias de antecedência e fora do horário de almoço, e pode ter no máximo dois agendamentos ativos. Um barbeiro não atende dois clientes no mesmo horário, e o corte com barba ocupa dois horários seguidos.
 
-\section{First Page} \label{sec:firstpage}
+Antes da implementação, os requisitos foram reunidos em uma especificação única, que descreve o domínio, as rotas da API, a interface web e os casos de teste. A aplicação foi dividida em seis módulos, iguais nas duas versões: autenticação, clientes, catálogo (barbeiros e serviços), agendamento, pagamentos e notificações. No monolito, eles são pastas de um mesmo programa; nos microsserviços, cada um se torna um serviço.
 
-The first page must display the paper title, the name and address of the
-authors, the abstract in English and ``resumo'' in Portuguese (``resumos'' are
-required only for papers written in Portuguese). The title must be centered
-over the whole page, in 16 point boldface font and with 12 points of space
-before itself. Author names must be centered in 12 point font, bold, all of
-them disposed in the same line, separated by commas and with 12 points of
-space after the title. Addresses must be centered in 12 point font, also with
-12 points of space after the authors' names. E-mail addresses should be
-written using font Courier New, 10 point nominal size, with 6 points of space
-before and 6 points of space after.
+\subsection{Implementação das duas versões}
 
-The abstract and ``resumo'' (if is the case) must be in 12 point Times font,
-indented 0.8cm on both sides. The word \textbf{Abstract} and \textbf{Resumo},
-should be written in boldface and must precede the text.
+As duas versões foram escritas em JavaScript para o Node.js 24, com o servidor HTTP nativo da plataforma, sem \textit{frameworks}, e guardam os dados no PostgreSQL 17. Ambas são empacotadas em imagens Docker e iniciadas pelo Docker Compose. A interface web e as rotas da API são as mesmas, de modo que quem usa o sistema não tem como saber qual versão está em execução.
 
-\section{CD-ROMs and Printed Proceedings}
+No monolito, a aplicação roda em um único processo, ao lado de um único banco de dados. O código segue a ideia de monolito modular: cada módulo só consulta as próprias tabelas, e quando o agendamento precisa saber se um barbeiro existe, ele chama uma função pública do catálogo em vez de ler a tabela de barbeiros.
 
-In some conferences, the papers are published on CD-ROM while only the
-abstract is published in the printed Proceedings. In this case, authors are
-invited to prepare two final versions of the paper. One, complete, to be
-published on the CD and the other, containing only the first page, with
-abstract and ``resumo'' (for papers in Portuguese).
+Nos microsserviços, cada módulo virou um processo com imagem Docker própria. Um servidor Nginx faz o papel de \textit{API Gateway}: é a única porta de entrada e repassa cada requisição ao serviço responsável, conforme o caminho da URL. Os serviços se comunicam por HTTP, com mensagens em JSON, e cada chamada tem prazo de dois segundos; se a resposta não chegar a tempo, o serviço que chamou devolve o erro 503 (serviço indisponível). Um único contêiner do PostgreSQL hospeda cinco bancos, um para cada serviço que guarda dados, e cada serviço se conecta com um usuário sem acesso aos bancos dos outros.
 
-\section{Sections and Paragraphs}
-
-Section titles must be in boldface, 13pt, flush left. There should be an extra
-12 pt of space before each title. Section numbering is optional. The first
-paragraph of each section should not be indented, while the first lines of
-subsequent paragraphs should be indented by 1.27 cm.
-
-\subsection{Subsections}
-
-The subsection titles must be in boldface, 12pt, flush left.
-
-\section{Figures and Captions}\label{sec:figs}
-
-
-Figure and table captions should be centered if less than one line
-(Figure~\ref{fig:exampleFig1}), otherwise justified and indented by 0.8cm on
-both margins, as shown in Figure~\ref{fig:exampleFig2}. The caption font must
-be Helvetica, 10 point, boldface, with 6 points of space before and after each
-caption.
+O que torna a comparação possível é que o código das duas versões é praticamente o mesmo. Regras de negócio, consultas ao banco e rotas são idênticas, arquivo por arquivo. Muda apenas o \texttt{dependencias.js} de cada módulo, que define como ele conversa com os demais: no monolito, chamando funções na memória; nos microsserviços, fazendo uma requisição HTTP (Figura~\ref{fig:dependencias}). Um teste de paridade compara as duas pastas e falha se algum arquivo compartilhado divergir.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=.5\textwidth]{figuras/fig1.jpg}
-\caption{A typical figure}
-\label{fig:exampleFig1}
+\begin{minipage}{.46\textwidth}
+\footnotesize
+\textbf{Monolito}
+\begin{verbatim}
+export const catalogo = {
+  getService: (id) =>
+    catalogoModulo.getService(id)
+};
+\end{verbatim}
+\end{minipage}\hfill
+\begin{minipage}{.5\textwidth}
+\footnotesize
+\textbf{Microsserviços}
+\begin{verbatim}
+export const catalogo = {
+  getService: (id) =>
+    chamar("catalogo", "GET",
+      `/internal/servicos/${id}`)
+};
+\end{verbatim}
+\end{minipage}
+\caption{Trecho simplificado do arquivo \texttt{dependencias.js} do módulo de agendamento nas duas versões. O restante do código do módulo é idêntico.}
+\label{fig:dependencias}
 \end{figure}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=.3\textwidth]{figuras/fig2.jpg}
-\caption{This figure is an example of a figure caption taking more than one
-  line and justified considering margins mentioned in Section~\ref{sec:figs}.}
-\label{fig:exampleFig2}
-\end{figure}
+As diferenças que restam são as que definem cada arquitetura (Tabela~\ref{tab:diferencas}). No monolito, chaves estrangeiras impedem que um agendamento aponte para um barbeiro inexistente; nos microsserviços, com os dados em bancos separados, essa verificação passa a ser uma chamada HTTP. Pelo mesmo motivo, o cadastro de um cliente, que grava dados nos serviços de clientes e de autenticação, não cabe em uma única transação: se a segunda gravação falhar, o código desfaz a primeira.
 
-In tables, try to avoid the use of colored or shaded backgrounds, and avoid
-thick, doubled, or unnecessary framing lines. When reporting empirical data,
-do not use more decimal digits than warranted by their precision and
-reproducibility. Table caption must be placed before the table (see Table 1)
-and the font used must also be Helvetica, 10 point, boldface, with 6 points of
-space before and after each caption.
+\begin{table*}[ht]
+    \centering
+    \caption{Diferenças entre as duas implementações.}
+    \label{tab:diferencas}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lll}
+        \toprule
+        Aspecto & Monolito & Microsserviços \\
+        \midrule
+        Processos da aplicação & 1 & 6 serviços + gateway \\
+        Comunicação & Chamada de função & HTTP/JSON (prazo de 2 s) \\
+        Banco de dados & 1 banco compartilhado & 5 bancos isolados \\
+        Integridade dos dados & Chaves estrangeiras & Verificação por HTTP \\
+        Transações & Envolvem vários módulos & Restritas a um serviço \\
+        Falha de um módulo & Afeta toda a aplicação & Afeta só quem depende dele \\
+        \bottomrule
+    \end{tabular*}
+\end{table*}
 
-\begin{table}[ht]
-\centering
-\caption{Variables to be considered on the evaluation of interaction
-  techniques}
-\label{tab:exTable1}
-\includegraphics[width=.7\textwidth]{figuras/table.jpg}
-\end{table}
+\subsection{Testes funcionais}
 
-\section{Images}
+Os testes usam o executor nativo do Node.js, e cada um traz no nome o requisito que verifica. Os testes unitários cobrem as regras de negócio sem banco e sem rede, como a validação de nome e telefone, a janela de 1 a 30 dias, os horários permitidos e o cálculo do lucro. O teste de paridade, já citado, confirma que o código compartilhado e a interface não divergiram.
 
-All images and illustrations should be in black-and-white, or gray tones,
-excepting for the papers that will be electronically available (on CD-ROMs,
-internet, etc.). The image resolution on paper should be about 600 dpi for
-black-and-white images, and 150-300 dpi for grayscale images.  Do not include
-images with excessive resolution, as they may take hours to print, without any
-visible difference in the result. 
+O grupo mais importante para a comparação é a suíte de aceitação, que trata a aplicação como uma caixa-preta: com o ambiente no ar, faz requisições HTTP reais, como faria um cliente, e confere as respostas. Existe uma única cópia dessa suíte, executada sem alterações contra todas as configurações. Ela cobre 20 dos 50 casos de teste da especificação, entre eles cadastro, login, permissões, regras de agendamento, busca por nome e um teste de concorrência em que 20 clientes tentam reservar o mesmo horário ao mesmo tempo e só um pode conseguir. A suíte foi executada com e sem os limites de recursos usados nas medições de desempenho.
 
-\section{References}
+Os microsserviços passaram ainda por testes de resiliência, que param ou congelam serviços durante a execução. Com o catálogo fora do ar, criar um agendamento deve falhar rapidamente com o erro 503, enquanto o cadastro de clientes continua funcionando; com a autenticação parada, quem já fez login segue usando o sistema; e, quando o serviço volta, tudo deve se normalizar sem reiniciar os demais.
 
-Bibliographic references must be unambiguous and uniform.  We recommend giving
-the author names references in brackets, e.g. \cite{knuth:84},
-\cite{boulic:91}, and \cite{smith:99}.
+\subsection{Medição de desempenho}
 
-The references must be listed using 12 point font size, with 6 points of space
-before each reference. The first line of each reference should not be
-indented, while the subsequent should be indented by 0.5 cm.
+As medições usaram o k6, uma ferramenta que simula vários usuários fazendo requisições ao mesmo tempo. Além do monolito e dos microsserviços, foi medida uma terceira configuração, o monolito com o mesmo gateway Nginx à frente. Ela serve de controle: como nos microsserviços toda requisição passa primeiro pelo gateway, parte da diferença poderia vir apenas desse salto a mais, e não da divisão em serviços.
+
+Foram usados quatro cenários de carga. Na leitura, os usuários consultam a lista de agendamentos e os horários livres de um barbeiro a 40 requisições por segundo. Na escrita, cinco usuários criam e cancelam agendamentos sem pausa, o que revela a vazão máxima de cada versão. O misto junta 80\% de leituras e 20\% de escritas, com dez usuários. Na rampa, a taxa de novos agendamentos sobe de 10 para 1.000 por segundo em um minuto, até ultrapassar a capacidade de cada versão.
+
+Cada medição seguiu o mesmo roteiro, automatizado por um \textit{script}: o ambiente era recriado do zero, media-se o tempo até a aplicação responder à verificação de saúde, inseria-se uma massa inicial idêntica, rodava-se um aquecimento descartado e só então começava a medição. Cada combinação foi repetida cinco vezes, invertendo a ordem das configurações a cada repetição, e os resultados são apresentados como média com intervalo de confiança de 95\% (t de Student). Foram registrados a vazão, a taxa de falhas, a latência nos percentis 50, 95 e 99, o uso de CPU e memória, o tempo até a aplicação ficar pronta e o tempo de construção das imagens. O percentil 95 (p95), tempo dentro do qual 95\% das requisições foram respondidas, é também a métrica do requisito de desempenho da aplicação, que exige p95 abaixo de 3 s na criação de agendamentos.
+
+Na condição principal, as arquiteturas receberam o mesmo orçamento: 2 núcleos de CPU e 2 GiB de memória, metade para o banco e metade para a aplicação. No monolito, essa metade fica com o único processo; no controle, 0,15 núcleo vai para o Nginx. Nos microsserviços, o núcleo foi repartido com a maior fatia para o agendamento, que concentra a carga: 0,35 para ele, 0,15 para o gateway, para clientes e para catálogo, 0,10 para autenticação e 0,05 para pagamentos e para notificações (Tabela~\ref{tab:benchmark}). Como essa divisão é uma escolha, e cotas pequenas podem penalizar os microsserviços por motivos alheios à arquitetura, os cenários de leitura, escrita e misto foram repetidos sem limites, com cada contêiner livre para usar os 12 núcleos lógicos da máquina. Todas as medições rodaram em um único computador (AMD Ryzen 5 5500, 16 GB de RAM, Arch Linux e Docker 29.10), que também executou o gerador de carga.
+
+\begin{table*}[ht]
+    \centering
+    \caption{Parâmetros das medições de desempenho.}
+    \label{tab:benchmark}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lc}
+        \toprule
+        Parâmetro & Valor \\
+        \midrule
+        Configurações & Monolito, monolito + gateway e microsserviços \\
+        Repetições por cenário & 5, com ordem alternada \\
+        Aquecimento / medição & 15 s / 30 s (rampa: 60 s) \\
+        Massa inicial & 20 agendamentos ativos \\
+        Leitura / escrita & 40 req/s constantes / 5 usuários \\
+        Misto & 10 usuários, 80\% leitura e 20\% escrita \\
+        Rampa & 10 a 1.000 agendamentos/s \\
+        Orçamento total & 2 CPUs e 2 GiB (banco: 1 CPU e 1 GiB) \\
+        \bottomrule
+    \end{tabular*}
+\end{table*}
+
+\section{Conclusão}\label{sec:conclusao}
+
+\subsection{Resultados dos testes funcionais}
+
+Sem limites de recursos, as três configurações passaram em todos os testes de aceitação, e também passaram os testes unitários, o de paridade e os quatro de resiliência. Com o catálogo desligado, a criação de agendamentos respondeu com erro 503 em menos de três segundos, o cadastro de clientes seguiu funcionando e o sistema se normalizou assim que o serviço voltou. No monolito esse tipo de falha parcial não existe: como tudo roda no mesmo processo, ou a aplicação está no ar, ou não está.
+
+Com os limites da condição principal, porém, os microsserviços falharam no teste de concorrência nas três vezes em que ele foi executado. A regra estava correta. O problema surgiu na preparação, quando os 20 clientes são cadastrados ao mesmo tempo e o serviço de autenticação, com apenas 0,10 núcleo de CPU, não conseguiu calcular os \textit{hashes} das senhas dentro do prazo de dois segundos, devolvendo 503 para parte dos cadastros. O monolito, com um núcleo inteiro para todas as tarefas, passou sem dificuldade. O mesmo efeito obrigou a refazer uma repetição do cenário misto e a ampliar o tempo limite de preparação da rampa, ajustes que não alteram a fase de medição.
+
+\subsection{Desempenho}
+
+A Tabela~\ref{tab:resultados} reúne os principais resultados. Com o mesmo orçamento de recursos, o monolito foi superior em todos os cenários com carga. Na escrita, processou 839 requisições por segundo, quase cinco vezes as 179 dos microsserviços, e o p95 da criação de agendamentos ficou em 35 ms, contra 94 ms. Na rampa, sustentou cerca de 700 requisições por segundo com p95 em torno de meio segundo, enquanto os microsserviços chegaram a 186 requisições por segundo com p95 de 2,2 s. Todas as configurações atenderam ao requisito de p95 abaixo de 3 s, mas os microsserviços ficaram perto do limite.
+
+\begin{table*}[ht]
+    \centering
+    \caption{Resultados de desempenho (média $\pm$ IC 95\%, cinco repetições).}
+    \label{tab:resultados}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc}
+        \toprule
+        Métrica & Monolito & Monolito + gateway & Microsserviços \\
+        \midrule
+        \multicolumn{4}{l}{\textit{Condição principal (2 CPUs e 2 GiB no total)}} \\
+        Leitura: p95 (ms) & 1,9 $\pm$ 0,0 & 2,1 $\pm$ 0,0 & 55,9 $\pm$ 26,4 \\
+        Escrita: vazão (req/s) & 839 $\pm$ 143 & 918 $\pm$ 9 & 179 $\pm$ 16 \\
+        Escrita: p95 da criação (ms) & 35,5 $\pm$ 0,5 & 34,1 $\pm$ 0,3 & 94,4 $\pm$ 1,3 \\
+        Misto: vazão (req/s) & 312 $\pm$ 3 & 292 $\pm$ 5 & 119 $\pm$ 5 \\
+        Misto: p95 (ms) & 79,3 $\pm$ 0,7 & 83,4 $\pm$ 3,3 & 196 $\pm$ 3 \\
+        Rampa: vazão (req/s) & 699 $\pm$ 49 & 702 $\pm$ 5 & 186 $\pm$ 11 \\
+        Rampa: p95 da criação (ms) & 477 $\pm$ 123 & 459 $\pm$ 9 & 2.220 $\pm$ 341 \\
+        \midrule
+        \multicolumn{4}{l}{\textit{Sem limites de recursos}} \\
+        Leitura: p95 (ms) & 1,9 $\pm$ 0,1 & 3,3 $\pm$ 3,4 & 3,3 $\pm$ 0,1 \\
+        Escrita: vazão (req/s) & 1.362 $\pm$ 113 & 1.283 $\pm$ 195 & 757 $\pm$ 140 \\
+        Escrita: p95 da criação (ms) & 5,2 $\pm$ 0,2 & 5,5 $\pm$ 0,6 & 12,3 $\pm$ 3,9 \\
+        Misto: vazão (req/s) & 333 $\pm$ 4 & 333 $\pm$ 3 & 318 $\pm$ 7 \\
+        Misto: p95 (ms) & 69,5 $\pm$ 1,0 & 70,8 $\pm$ 0,6 & 68,6 $\pm$ 1,4 \\
+        \bottomrule
+    \end{tabular*}
+\end{table*}
+
+O monolito com o Nginx à frente ficou muito próximo do monolito sozinho, com diferenças dentro da margem de variação, o que mostra que o salto pelo gateway custa pouco. O que pesou foi a forma como os recursos foram repartidos. Durante a escrita, o serviço de agendamento operou colado no seu teto de 0,35 núcleo, e os de catálogo e autenticação também atingiram as suas cotas, enquanto o banco de dados usava menos de um quinto da CPU disponível. No monolito, o núcleo da aplicação é aproveitado por qualquer parte do código que precise dele naquele instante; nos microsserviços, a CPU que sobra em um contêiner não pode ser emprestada a outro.
+
+Sem limites, quando cada contêiner pode usar a máquina inteira, a distância diminui bastante. No cenário misto, as três configurações praticamente empataram, porque o tempo é dominado pela consulta da lista de agendamentos no banco, a mesma nas duas versões. Na escrita, o monolito ainda processou cerca de 80\% mais requisições, e a criação de um agendamento levou mais que o dobro do tempo nos microsserviços (12 ms contra 5 ms no p95). Essa é a parte que pertence à arquitetura: para criar um agendamento, o serviço precisa consultar os serviços de clientes e de catálogo pela rede, e cada chamada envolve serializar a mensagem, atravessar a rede do Docker e esperar a resposta, enquanto no monolito a mesma consulta é uma chamada de função.
+
+O custo da versão distribuída aparece também fora das requisições. Ela roda em oito contêineres, contra dois do monolito, levou 23,6 s para ser construída sem \textit{cache}, contra 2,9 s, e demorou 14,8 s para ficar pronta na condição principal, contra 3,2 s, porque cada serviço só inicia depois que as suas dependências estão saudáveis. No cenário misto sem limites, usou 418 MiB de memória, contra 184 MiB, já que cada serviço carrega um processo Node.js completo.
+
+\subsection{Limitações}
+
+Todos os contêineres rodaram em uma única máquina, então a comunicação entre os serviços nunca saiu do computador; com os serviços em máquinas diferentes, cada chamada pela rede custaria mais. O gerador de carga dividiu a máquina com a aplicação, e outros contêineres, sem relação com o experimento, seguiam em execução. A divisão das cotas foi uma escolha do grupo, e outra divisão produziria números diferentes na condição principal. A aplicação é pequena, e o monolito modular leva vantagem diante de um monolito típico. Por fim, a escalabilidade independente de serviços, uma das vantagens mais citadas dos microsserviços, não foi avaliada, e a suíte de aceitação cobre menos da metade dos casos de teste previstos.
+
+\subsection{Considerações finais}
+
+Para uma aplicação do porte da barbearia, o monolito se mostrou a opção mais vantajosa: foi mais rápido em todos os cenários com carga, consumiu menos memória, ficou pronto em menos tempo e deu menos trabalho para ser construído e posto em funcionamento. Os microsserviços não perderam apenas por causa da rede. Com recursos limitados, boa parte da perda veio de repartir a mesma CPU entre vários processos, um custo que aparece antes mesmo de qualquer requisição atravessar a rede. Em troca, eles entregaram o que prometem: quando um serviço caiu, o resto do sistema continuou atendendo.
+
+Esses resultados estão de acordo com a recomendação de começar por um monolito e só dividi-lo quando o crescimento do sistema e da equipe justificar \cite{fowler:2015}. O experimento sugere ainda um caminho para quem está começando. Como os módulos do monolito tinham fronteiras bem definidas, transformá-los em microsserviços exigiu trocar apenas a forma como eles se comunicam, sem reescrever as regras de negócio. Organizar bem o monolito desde o início não impede uma migração futura e pode torná-la muito mais simples.
 
 \bibliographystyle{sbc}
 \bibliography{sbc-template}

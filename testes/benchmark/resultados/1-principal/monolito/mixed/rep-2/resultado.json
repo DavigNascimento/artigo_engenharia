@@ -1,0 +1,8 @@
+{
+  "arquitetura": "monolito",
+  "cenario": "mixed",
+  "repeticao": 2,
+  "tempoAteProntoMs": 3190.5868609999306,
+  "aquecimentoCodigo": 0,
+  "k6Codigo": 0
+}

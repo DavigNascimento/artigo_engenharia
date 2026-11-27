@@ -1,0 +1,45 @@
+{
+  "inicio": "2026-11-27T16:51:01.488Z",
+  "commit": "a9e81708e4fd3b8252f801cc3945b777f79ae294",
+  "alteracoesNaoCommitadas": true,
+  "docker": "29.10.0",
+  "k6": "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e",
+  "node": "v26.13.1",
+  "host": {
+    "plataforma": "Linux 7.3.5-zen1-1-zen",
+    "cpu": "AMD Ryzen 5 5500",
+    "nucleos": 12,
+    "memoria": 16535543808
+  },
+  "parametros": {
+    "arquiteturas": [
+      "microsservicos"
+    ],
+    "cenarios": [
+      "mixed"
+    ],
+    "repeticoes": 1,
+    "aquecimento": "15s",
+    "data": "2026-12-01",
+    "DURATION": "30s",
+    "SETUP_TIMEOUT": "600s"
+  },
+  "build": {
+    "microsservicos": {
+      "segundos": 2.3813087150000003,
+      "semCache": false
+    }
+  },
+  "imagens": {
+    "microsservicos": {
+      "barbearia-ms-catalogo:local": 248741862,
+      "barbearia-ms-agendamento:local": 248766740,
+      "barbearia-ms-pagamentos:local": 248749754,
+      "barbearia-ms-notificacoes:local": 248724063,
+      "nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10": 73574743,
+      "postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73": 423698148,
+      "barbearia-ms-autenticacao:local": 248740961,
+      "barbearia-ms-clientes:local": 248745682
+    }
+  }
+}

@@ -1,0 +1,1905 @@
+{
+  "root_group": {
+    "checks": [
+      {
+        "passes": 5577,
+        "fails": 0,
+        "name": "post_agendamentos status 201",
+        "path": "::post_agendamentos status 201",
+        "id": "ee5bcec89fc97f6b0ab63758ffc9ba44"
+      },
+      {
+        "name": "post_cancelar status 200",
+        "path": "::post_cancelar status 200",
+        "id": "3567291cf281742904cfa1220f74f572",
+        "passes": 5577,
+        "fails": 0
+      }
+    ],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+      {
+        "checks": [
+          {
+            "name": "login status 200",
+            "path": "::setup::login status 200",
+            "id": "17a4a3f3d5dbad586fefc48e40f4a9ab",
+            "passes": 1,
+            "fails": 0
+          },
+          {
+            "id": "e8326f61ccd5b9b933a1c3236ffef6d2",
+            "passes": 1,
+            "fails": 0,
+            "name": "servicos status 200",
+            "path": "::setup::servicos status 200"
+          },
+          {
+            "name": "barbeiro status 201",
+            "path": "::setup::barbeiro status 201",
+            "id": "fe0b1e0cfeb6470e14d5c0f5692b771b",
+            "passes": 300,
+            "fails": 0
+          },
+          {
+            "path": "::setup::cliente status 201",
+            "id": "a8bbe1b9868056689837cb79f3ade208",
+            "passes": 310,
+            "fails": 0,
+            "name": "cliente status 201"
+          },
+          {
+            "passes": 20,
+            "fails": 0,
+            "name": "massa status 201",
+            "path": "::setup::massa status 201",
+            "id": "8370077e3e2e3617cc6f77ed4fda5e6e"
+          }
+        ],
+        "name": "setup",
+        "path": "::setup",
+        "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+        "groups": []
+      }
+    ]
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "p(90)",
+      "p(95)",
+      "p(99)",
+      "max"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 26108.472092
+  },
+  "metrics": {
+    "http_req_failed{fase:medicao}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 11154
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 5019946,
+        "rate": 192272.68383653066
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 300,
+        "min": 50,
+        "max": 300
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 423.34555649999993,
+        "max": 464.222241,
+        "avg": 153.2860687059223,
+        "min": 1.242398,
+        "med": 102.196337,
+        "p(90)": 383.8665385,
+        "p(95)": 394.87898375
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 11786,
+        "rate": 451.42434832911556
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 0.12526499999999985,
+        "max": 14.006038,
+        "avg": 0.012680847955201205,
+        "min": 0.00128,
+        "med": 0.00244,
+        "p(90)": 0.0035,
+        "p(95)": 0.0043875
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0,
+        "p(99)": 0.09195749999999996,
+        "max": 13.981548,
+        "avg": 0.009239670201934495,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "values": {
+        "avg": 153.2860687059223,
+        "min": 1.242398,
+        "med": 102.196337,
+        "p(90)": 383.8665385,
+        "p(95)": 394.87898375,
+        "p(99)": 423.34555649999993,
+        "max": 464.222241
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_duration{endpoint:get_agendamentos}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0
+      }
+    },
+    "iteration_duration": {
+      "values": {
+        "max": 699.061846,
+        "avg": 322.2601127274531,
+        "min": 4.349648,
+        "med": 272.760267,
+        "p(90)": 665.9289056000002,
+        "p(95)": 683.5387276,
+        "p(99)": 692.0525848
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "iterations": {
+      "values": {
+        "count": 5577,
+        "rate": 213.60882323362273
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_failed": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 11786
+      },
+      "type": "rate"
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "max": 300,
+        "value": 135,
+        "min": 0
+      }
+    },
+    "dropped_iterations": {
+      "values": {
+        "count": 1997,
+        "rate": 76.48858167429525
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0.00404,
+        "med": 0.0092,
+        "p(90)": 0.0147405,
+        "p(95)": 0.017585,
+        "p(99)": 0.027462349999999996,
+        "max": 0.886895,
+        "avg": 0.010192872475818817
+      }
+    },
+    "http_req_duration{endpoint:post_agendamentos}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 191.91897013268746,
+        "min": 2.433246,
+        "med": 162.026087,
+        "p(90)": 395.74433880000004,
+        "p(95)": 407.81993259999996,
+        "p(99)": 454.18992283999995,
+        "max": 464.222241
+      },
+      "thresholds": {
+        "p(95)<3000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:get_disponibilidade}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 464.187781,
+        "avg": 153.2464918700153,
+        "min": 1.199167,
+        "med": 102.159082,
+        "p(90)": 383.8292725,
+        "p(95)": 394.83921875,
+        "p(99)": 423.31101935
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 11786,
+        "fails": 0
+      }
+    },
+    "http_req_duration{fase:medicao}": {
+      "contains": "time",
+      "values": {
+        "avg": 161.02191768083205,
+        "min": 1.7042,
+        "med": 129.40222599999998,
+        "p(90)": 385.0791553,
+        "p(95)": 395.7422272,
+        "p(99)": 425.2238946699998,
+        "max": 464.222241
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_reqs{fase:medicao}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 11154,
+        "rate": 427.21764646724546
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:post_cancelar}": {
+      "values": {
+        "p(99)": 301.5495448799999,
+        "max": 345.299503,
+        "avg": 130.12486522897603,
+        "min": 1.7042,
+        "med": 103.796247,
+        "p(90)": 277.3725586,
+        "p(95)": 284.5080156
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0.0473875,
+        "p(99)": 0.08486414999999994,
+        "max": 0.427843,
+        "avg": 0.029383963431189507,
+        "min": 0.01192,
+        "med": 0.0265005,
+        "p(90)": 0.038265
+      }
+    },
+    "data_received": {
+      "contains": "data",
+      "values": {
+        "rate": 272416.17107802065,
+        "count": 7112370
+      },
+      "type": "counter"
+    }
+  },
+  "setup_data": {
+    "date": "2026-12-01",
+    "fixtures": [
+      {
+        "barberId": "a5419e24-8d69-4c54-adef-559cbfb5d6e3",
+        "clientName": "Benchmark Cliente A",
+        "phone": "8232963883"
+      },
+      {
+        "barberId": "9821e8bd-bfea-4760-95e1-f28910a0c793",
+        "clientName": "Benchmark Cliente B",
+        "phone": "8232963884"
+      },
+      {
+        "barberId": "901c8584-4c38-4e4f-88ac-90ac68ccac8a",
+        "clientName": "Benchmark Cliente C",
+        "phone": "8232963885"
+      },
+      {
+        "barberId": "701013e2-ff18-40e8-8e1c-6fbc62a1f9fa",
+        "clientName": "Benchmark Cliente D",
+        "phone": "8232963886"
+      },
+      {
+        "barberId": "15742476-4eac-4738-9cee-6f9161cf1ff9",
+        "clientName": "Benchmark Cliente E",
+        "phone": "8232963887"
+      },
+      {
+        "phone": "8232963888",
+        "barberId": "7aedecaf-5d0f-4d82-9956-bc3580d092c1",
+        "clientName": "Benchmark Cliente F"
+      },
+      {
+        "barberId": "18fce48c-0909-4ab4-8802-fe73a2e48750",
+        "clientName": "Benchmark Cliente G",
+        "phone": "8232963889"
+      },
+      {
+        "barberId": "1c01f5ad-691b-449f-a432-935ff611954d",
+        "clientName": "Benchmark Cliente H",
+        "phone": "8232963890"
+      },
+      {
+        "barberId": "17c83b67-f9d6-456e-93b4-54ccf036bd25",
+        "clientName": "Benchmark Cliente I",
+        "phone": "8232963891"
+      },
+      {
+        "barberId": "03114ebd-c4a3-4fc9-8c4d-5c2615266aae",
+        "clientName": "Benchmark Cliente J",
+        "phone": "8232963892"
+      },
+      {
+        "barberId": "a40f5c00-5764-42d6-b823-8bed0ca81656",
+        "clientName": "Benchmark Cliente K",
+        "phone": "8232963893"
+      },
+      {
+        "phone": "8232963894",
+        "barberId": "4d89b7c4-5cbc-4a4c-ba81-b9a4a778756a",
+        "clientName": "Benchmark Cliente L"
+      },
+      {
+        "barberId": "08f967f8-cda5-4876-84f7-801118439a5e",
+        "clientName": "Benchmark Cliente M",
+        "phone": "8232963895"
+      },
+      {
+        "clientName": "Benchmark Cliente N",
+        "phone": "8232963896",
+        "barberId": "2eb427f0-8b8b-473c-9c83-a55edef1172b"
+      },
+      {
+        "barberId": "3cfc9f57-3e9f-426c-aead-56bcf7a2066e",
+        "clientName": "Benchmark Cliente O",
+        "phone": "8232963897"
+      },
+      {
+        "barberId": "80459d75-8568-490f-80b2-c85b12426fac",
+        "clientName": "Benchmark Cliente P",
+        "phone": "8232963898"
+      },
+      {
+        "clientName": "Benchmark Cliente Q",
+        "phone": "8232963899",
+        "barberId": "6d4c902d-9d28-4dd6-9deb-4925e930a21d"
+      },
+      {
+        "barberId": "57877cc5-8f91-43c0-a15b-a3da9b33849c",
+        "clientName": "Benchmark Cliente R",
+        "phone": "8232963900"
+      },
+      {
+        "phone": "8232963901",
+        "barberId": "3186ac81-4e1d-4755-98f3-81f95e9753dd",
+        "clientName": "Benchmark Cliente S"
+      },
+      {
+        "barberId": "00b1f09c-14bd-45bc-ba73-890f1271923d",
+        "clientName": "Benchmark Cliente T",
+        "phone": "8232963902"
+      },
+      {
+        "barberId": "7a880aa7-c1cc-4d2d-bd52-6f8ad551c544",
+        "clientName": "Benchmark Cliente U",
+        "phone": "8232963903"
+      },
+      {
+        "phone": "8232963904",
+        "barberId": "8729ac86-dd2f-4ac6-8ffc-41e7e26b99cf",
+        "clientName": "Benchmark Cliente V"
+      },
+      {
+        "barberId": "572947c4-a18a-42b9-b1b3-446fb2151f11",
+        "clientName": "Benchmark Cliente W",
+        "phone": "8232963905"
+      },
+      {
+        "barberId": "6ade33d5-58bb-4709-b548-7ede9afe3721",
+        "clientName": "Benchmark Cliente X",
+        "phone": "8232963906"
+      },
+      {
+        "barberId": "c876977b-582f-4721-99a9-d0d52bab8eb0",
+        "clientName": "Benchmark Cliente Y",
+        "phone": "8232963907"
+      },
+      {
+        "clientName": "Benchmark Cliente Z",
+        "phone": "8232963908",
+        "barberId": "cad47a42-2d72-48f3-bf52-728499b5bf03"
+      },
+      {
+        "barberId": "b5b8c129-62eb-456e-9e25-75ec08e16289",
+        "clientName": "Benchmark Cliente AA",
+        "phone": "8232963909"
+      },
+      {
+        "barberId": "e1bbafb6-b50e-4f7d-b056-ef1ad4f32140",
+        "clientName": "Benchmark Cliente AB",
+        "phone": "8232963910"
+      },
+      {
+        "phone": "8232963911",
+        "barberId": "f60b60e2-da98-4bc8-ab51-63ca13b7974f",
+        "clientName": "Benchmark Cliente AC"
+      },
+      {
+        "phone": "8232963912",
+        "barberId": "81fde245-2db9-48ea-a1c6-b591bb8afab7",
+        "clientName": "Benchmark Cliente AD"
+      },
+      {
+        "phone": "8232963913",
+        "barberId": "a4d5bf1a-6122-4111-a314-401db2fbc3a5",
+        "clientName": "Benchmark Cliente AE"
+      },
+      {
+        "barberId": "8f9dcdc3-5bb5-4ad6-807c-bcdd1916dd65",
+        "clientName": "Benchmark Cliente AF",
+        "phone": "8232963914"
+      },
+      {
+        "phone": "8232963915",
+        "barberId": "3546ccc5-1ab3-4fb2-860f-4989f8016763",
+        "clientName": "Benchmark Cliente AG"
+      },
+      {
+        "barberId": "5ff704fb-1f92-4912-b807-bdacdf3c70d3",
+        "clientName": "Benchmark Cliente AH",
+        "phone": "8232963916"
+      },
+      {
+        "barberId": "e5e65be8-6fd6-489e-9951-feb53daf2c1c",
+        "clientName": "Benchmark Cliente AI",
+        "phone": "8232963917"
+      },
+      {
+        "barberId": "ad096dd0-e0b8-4ddd-98ce-a69417b14791",
+        "clientName": "Benchmark Cliente AJ",
+        "phone": "8232963918"
+      },
+      {
+        "phone": "8232963919",
+        "barberId": "919e2720-2d5f-4866-9bd6-03c951f72276",
+        "clientName": "Benchmark Cliente AK"
+      },
+      {
+        "barberId": "f82df349-3655-4d57-8d71-cfae3c480603",
+        "clientName": "Benchmark Cliente AL",
+        "phone": "8232963920"
+      },
+      {
+        "barberId": "ca3709cb-7de6-4cf4-aa80-59e1c929b812",
+        "clientName": "Benchmark Cliente AM",
+        "phone": "8232963921"
+      },
+      {
+        "barberId": "6ce279e2-b69d-41d1-88de-41cc39ed57b7",
+        "clientName": "Benchmark Cliente AN",
+        "phone": "8232963922"
+      },
+      {
+        "barberId": "181c359a-5693-4ca6-bf44-405b728a9912",
+        "clientName": "Benchmark Cliente AO",
+        "phone": "8232963923"
+      },
+      {
+        "barberId": "5a57a564-e999-494c-89c2-128412a42078",
+        "clientName": "Benchmark Cliente AP",
+        "phone": "8232963924"
+      },
+      {
+        "barberId": "84d34568-d16c-4f4e-bd4b-5f262e27c219",
+        "clientName": "Benchmark Cliente AQ",
+        "phone": "8232963925"
+      },
+      {
+        "barberId": "616e8799-2dfa-4a79-8714-e701f754d1ba",
+        "clientName": "Benchmark Cliente AR",
+        "phone": "8232963926"
+      },
+      {
+        "barberId": "7a2288b1-f64a-4860-9ccf-48333ef34699",
+        "clientName": "Benchmark Cliente AS",
+        "phone": "8232963927"
+      },
+      {
+        "barberId": "376d1080-4281-40bc-b519-9f67d072b17c",
+        "clientName": "Benchmark Cliente AT",
+        "phone": "8232963928"
+      },
+      {
+        "barberId": "f3b21f43-db71-4487-8a97-1283b8bff443",
+        "clientName": "Benchmark Cliente AU",
+        "phone": "8232963929"
+      },
+      {
+        "barberId": "3b4515ff-4b89-4af4-b831-f483b7d4c99f",
+        "clientName": "Benchmark Cliente AV",
+        "phone": "8232963930"
+      },
+      {
+        "phone": "8232963931",
+        "barberId": "0f8c15c0-70f6-47c2-bce5-b1d0e41f8709",
+        "clientName": "Benchmark Cliente AW"
+      },
+      {
+        "barberId": "80eb23ee-80e3-4fb6-9c24-a7c22225d347",
+        "clientName": "Benchmark Cliente AX",
+        "phone": "8232963932"
+      },
+      {
+        "barberId": "448fc10b-82c1-4c99-98f4-97c139fcb198",
+        "clientName": "Benchmark Cliente AY",
+        "phone": "8232963933"
+      },
+      {
+        "barberId": "f85dba2e-99ad-462b-be29-ede0c779ea06",
+        "clientName": "Benchmark Cliente AZ",
+        "phone": "8232963934"
+      },
+      {
+        "barberId": "d07dba92-1faa-4ebb-a2d4-b1d427c2c23b",
+        "clientName": "Benchmark Cliente BA",
+        "phone": "8232963935"
+      },
+      {
+        "phone": "8232963936",
+        "barberId": "e47d8475-ef0b-4abc-abfd-12b3c1bb2c32",
+        "clientName": "Benchmark Cliente BB"
+      },
+      {
+        "barberId": "b1fe7df2-6566-4ab4-8d5f-90019ced0acb",
+        "clientName": "Benchmark Cliente BC",
+        "phone": "8232963937"
+      },
+      {
+        "barberId": "47197d92-50fc-405c-94b8-37e049be443a",
+        "clientName": "Benchmark Cliente BD",
+        "phone": "8232963938"
+      },
+      {
+        "barberId": "42823b34-3352-448e-8fcc-d5679f9026eb",
+        "clientName": "Benchmark Cliente BE",
+        "phone": "8232963939"
+      },
+      {
+        "clientName": "Benchmark Cliente BF",
+        "phone": "8232963940",
+        "barberId": "9e7343a4-8f85-479f-a150-a7b3ea77c0a3"
+      },
+      {
+        "clientName": "Benchmark Cliente BG",
+        "phone": "8232963941",
+        "barberId": "e2a52555-74cf-4ad2-ab3f-7baf683658db"
+      },
+      {
+        "clientName": "Benchmark Cliente BH",
+        "phone": "8232963942",
+        "barberId": "4e63bda9-3d09-4590-8725-16c980c5d43e"
+      },
+      {
+        "barberId": "3679c0e9-42fa-4896-8dc9-a8c8a61dfae9",
+        "clientName": "Benchmark Cliente BI",
+        "phone": "8232963943"
+      },
+      {
+        "clientName": "Benchmark Cliente BJ",
+        "phone": "8232963944",
+        "barberId": "54a464b0-49a2-4199-8ad9-971b43ef7dd6"
+      },
+      {
+        "clientName": "Benchmark Cliente BK",
+        "phone": "8232963945",
+        "barberId": "d5981698-078d-4bdf-8a51-93ab6595c3fa"
+      },
+      {
+        "barberId": "b9e87ebf-912f-44f6-a671-eeac98ba9a1f",
+        "clientName": "Benchmark Cliente BL",
+        "phone": "8232963946"
+      },
+      {
+        "barberId": "04df2465-c50b-47cb-934a-ce005cad6374",
+        "clientName": "Benchmark Cliente BM",
+        "phone": "8232963947"
+      },
+      {
+        "barberId": "68346b4c-3003-40cf-99ef-b0f65e87743f",
+        "clientName": "Benchmark Cliente BN",
+        "phone": "8232963948"
+      },
+      {
+        "phone": "8232963949",
+        "barberId": "2004157d-0d94-451c-b9aa-b63536cc736b",
+        "clientName": "Benchmark Cliente BO"
+      },
+      {
+        "barberId": "ac56458e-c5a0-4118-af58-d2389c38700c",
+        "clientName": "Benchmark Cliente BP",
+        "phone": "8232963950"
+      },
+      {
+        "barberId": "b775ed7a-0169-493a-bd11-9b1a3b3cd200",
+        "clientName": "Benchmark Cliente BQ",
+        "phone": "8232963951"
+      },
+      {
+        "phone": "8232963952",
+        "barberId": "c5365e21-ce67-407c-9165-d2e95b58e9f3",
+        "clientName": "Benchmark Cliente BR"
+      },
+      {
+        "barberId": "2915aca2-6c50-427b-a7f9-d165e67b3419",
+        "clientName": "Benchmark Cliente BS",
+        "phone": "8232963953"
+      },
+      {
+        "barberId": "dd474dff-1672-4ca2-952d-ee1c387a3f9f",
+        "clientName": "Benchmark Cliente BT",
+        "phone": "8232963954"
+      },
+      {
+        "barberId": "4aaefbb4-55d7-420d-92d0-3eaa8262dab1",
+        "clientName": "Benchmark Cliente BU",
+        "phone": "8232963955"
+      },
+      {
+        "barberId": "6b239f26-0d16-49ab-96e7-8fc93cbd1b3d",
+        "clientName": "Benchmark Cliente BV",
+        "phone": "8232963956"
+      },
+      {
+        "barberId": "f63c8673-6f70-4052-8815-bedf7f86863c",
+        "clientName": "Benchmark Cliente BW",
+        "phone": "8232963957"
+      },
+      {
+        "barberId": "75315f5a-92e0-41cd-b72c-744cca8eef74",
+        "clientName": "Benchmark Cliente BX",
+        "phone": "8232963958"
+      },
+      {
+        "barberId": "f6601add-9315-4c29-8661-61ea6d59af82",
+        "clientName": "Benchmark Cliente BY",
+        "phone": "8232963959"
+      },
+      {
+        "barberId": "7ced7cdf-3780-4d7b-b008-5007f71e711d",
+        "clientName": "Benchmark Cliente BZ",
+        "phone": "8232963960"
+      },
+      {
+        "phone": "8232963961",
+        "barberId": "1cbba283-30d9-40bd-b34e-4f25430f0584",
+        "clientName": "Benchmark Cliente CA"
+      },
+      {
+        "barberId": "58644821-e8d2-44c3-bfdb-954d339c0e62",
+        "clientName": "Benchmark Cliente CB",
+        "phone": "8232963962"
+      },
+      {
+        "clientName": "Benchmark Cliente CC",
+        "phone": "8232963963",
+        "barberId": "df803541-196d-45a0-ad63-ccbbd3382a12"
+      },
+      {
+        "barberId": "d44b806b-3f66-4c0a-a5fb-a620632d5146",
+        "clientName": "Benchmark Cliente CD",
+        "phone": "8232963964"
+      },
+      {
+        "barberId": "869ecde0-6caf-426f-97b5-b5ff5d3d321c",
+        "clientName": "Benchmark Cliente CE",
+        "phone": "8232963965"
+      },
+      {
+        "barberId": "53e7574d-094b-4d89-9e8f-f53b5718dc4b",
+        "clientName": "Benchmark Cliente CF",
+        "phone": "8232963966"
+      },
+      {
+        "barberId": "1aee894a-e714-4430-9b62-fcd322f44e05",
+        "clientName": "Benchmark Cliente CG",
+        "phone": "8232963967"
+      },
+      {
+        "barberId": "4c6a0aa1-cb5b-4941-9d75-6c74ede432e8",
+        "clientName": "Benchmark Cliente CH",
+        "phone": "8232963968"
+      },
+      {
+        "barberId": "f21da16f-1c00-40b9-9a5c-c03dbe873679",
+        "clientName": "Benchmark Cliente CI",
+        "phone": "8232963969"
+      },
+      {
+        "clientName": "Benchmark Cliente CJ",
+        "phone": "8232963970",
+        "barberId": "d2c0186f-ba1b-4c27-ae45-d5605a3474e1"
+      },
+      {
+        "clientName": "Benchmark Cliente CK",
+        "phone": "8232963971",
+        "barberId": "840e080e-d29f-4a1e-869e-12bee9569b74"
+      },
+      {
+        "barberId": "a3dc99c0-304e-4146-95ce-02fa057b2d1c",
+        "clientName": "Benchmark Cliente CL",
+        "phone": "8232963972"
+      },
+      {
+        "clientName": "Benchmark Cliente CM",
+        "phone": "8232963973",
+        "barberId": "f03b0c7d-5eff-496b-8c53-5ecaa11a16c6"
+      },
+      {
+        "clientName": "Benchmark Cliente CN",
+        "phone": "8232963974",
+        "barberId": "767a9f6f-fe81-4c7b-a9e2-cdf8cd2450c4"
+      },
+      {
+        "clientName": "Benchmark Cliente CO",
+        "phone": "8232963975",
+        "barberId": "ad600b46-4fcf-41aa-b6da-21ce9980f5d4"
+      },
+      {
+        "barberId": "11e0fd35-f72e-4eea-b7e0-e8624f32104b",
+        "clientName": "Benchmark Cliente CP",
+        "phone": "8232963976"
+      },
+      {
+        "barberId": "b45a1d62-301b-4d26-937d-38a9c310c95f",
+        "clientName": "Benchmark Cliente CQ",
+        "phone": "8232963977"
+      },
+      {
+        "barberId": "518f0392-01d7-4bb8-b35e-7cf86abf26d5",
+        "clientName": "Benchmark Cliente CR",
+        "phone": "8232963978"
+      },
+      {
+        "barberId": "3c89223e-e6fa-47a5-b4dc-301e2a4b4f11",
+        "clientName": "Benchmark Cliente CS",
+        "phone": "8232963979"
+      },
+      {
+        "barberId": "3ee7ab79-0af8-4adf-9538-1c6fb8d59eb4",
+        "clientName": "Benchmark Cliente CT",
+        "phone": "8232963980"
+      },
+      {
+        "barberId": "396eb47c-d9e9-4c9d-9915-8b223bb3f2d1",
+        "clientName": "Benchmark Cliente CU",
+        "phone": "8232963981"
+      },
+      {
+        "phone": "8232963982",
+        "barberId": "67d6687e-da71-4613-902a-0838dbb9231e",
+        "clientName": "Benchmark Cliente CV"
+      },
+      {
+        "barberId": "aa33bc10-3ca9-4385-a691-398d029e188d",
+        "clientName": "Benchmark Cliente CW",
+        "phone": "8232963983"
+      },
+      {
+        "phone": "8232963984",
+        "barberId": "513efa9d-417a-4fa6-b917-4e222b3e1d9f",
+        "clientName": "Benchmark Cliente CX"
+      },
+      {
+        "barberId": "1074b86c-ce91-4f07-a1fb-a569163f8665",
+        "clientName": "Benchmark Cliente CY",
+        "phone": "8232963985"
+      },
+      {
+        "barberId": "91f2c803-9362-4c98-88fc-fa7533150739",
+        "clientName": "Benchmark Cliente CZ",
+        "phone": "8232963986"
+      },
+      {
+        "barberId": "89216182-f3c7-4cfa-a854-84a4b0d37c31",
+        "clientName": "Benchmark Cliente DA",
+        "phone": "8232963987"
+      },
+      {
+        "barberId": "b9b8eb8b-afc1-4f92-bfb8-3edb8674473f",
+        "clientName": "Benchmark Cliente DB",
+        "phone": "8232963988"
+      },
+      {
+        "barberId": "7adfafb4-8e37-4752-a1af-17ecb0fb3c6b",
+        "clientName": "Benchmark Cliente DC",
+        "phone": "8232963989"
+      },
+      {
+        "barberId": "fb8eb709-69c6-4c8c-81cb-8cd94ca96a1f",
+        "clientName": "Benchmark Cliente DD",
+        "phone": "8232963990"
+      },
+      {
+        "clientName": "Benchmark Cliente DE",
+        "phone": "8232963991",
+        "barberId": "ef52dfe7-0c73-4042-b9d1-8d94fa926931"
+      },
+      {
+        "clientName": "Benchmark Cliente DF",
+        "phone": "8232963992",
+        "barberId": "da287b35-9523-4180-b963-83268c1b4036"
+      },
+      {
+        "phone": "8232963993",
+        "barberId": "32a77ad5-3de7-4d67-bc40-86d0bfacea1f",
+        "clientName": "Benchmark Cliente DG"
+      },
+      {
+        "barberId": "a891f09d-9de5-4490-b8a4-48c8133997c4",
+        "clientName": "Benchmark Cliente DH",
+        "phone": "8232963994"
+      },
+      {
+        "barberId": "d273c256-ac8d-4b85-8832-db1def180274",
+        "clientName": "Benchmark Cliente DI",
+        "phone": "8232963995"
+      },
+      {
+        "barberId": "4138de8c-e792-4e45-8fd0-81b00d2d3b5b",
+        "clientName": "Benchmark Cliente DJ",
+        "phone": "8232963996"
+      },
+      {
+        "barberId": "73747f77-9d7d-410a-81ca-9ce0d00d7964",
+        "clientName": "Benchmark Cliente DK",
+        "phone": "8232963997"
+      },
+      {
+        "barberId": "18179302-6808-4b8a-9ffd-17a8b03cbc2e",
+        "clientName": "Benchmark Cliente DL",
+        "phone": "8232963998"
+      },
+      {
+        "barberId": "d4e57c1f-597e-41ad-a297-6d259de4c944",
+        "clientName": "Benchmark Cliente DM",
+        "phone": "8232963999"
+      },
+      {
+        "barberId": "3646f5ea-10f2-4b25-a7d2-1511a3f77e0e",
+        "clientName": "Benchmark Cliente DN",
+        "phone": "8232964000"
+      },
+      {
+        "barberId": "8bb38127-b8a8-4c44-b971-1138627ca3d6",
+        "clientName": "Benchmark Cliente DO",
+        "phone": "8232964001"
+      },
+      {
+        "barberId": "bac22720-c1ef-4d24-9b27-1f0ea9642d46",
+        "clientName": "Benchmark Cliente DP",
+        "phone": "8232964002"
+      },
+      {
+        "barberId": "22947c7a-9baf-40cc-8b85-0fd09485b9a7",
+        "clientName": "Benchmark Cliente DQ",
+        "phone": "8232964003"
+      },
+      {
+        "barberId": "e857127d-0023-4a0f-8975-086414d0b9b5",
+        "clientName": "Benchmark Cliente DR",
+        "phone": "8232964004"
+      },
+      {
+        "barberId": "b1c19ddb-ef64-4abd-88fd-c4403232656b",
+        "clientName": "Benchmark Cliente DS",
+        "phone": "8232964005"
+      },
+      {
+        "barberId": "d7fae885-1896-4242-894c-c3bddf17a4c8",
+        "clientName": "Benchmark Cliente DT",
+        "phone": "8232964006"
+      },
+      {
+        "barberId": "792fd79b-1570-4fb3-9ce9-8a67a613ad7c",
+        "clientName": "Benchmark Cliente DU",
+        "phone": "8232964007"
+      },
+      {
+        "barberId": "ee740c5a-0f55-4292-978e-c986725f66f9",
+        "clientName": "Benchmark Cliente DV",
+        "phone": "8232964008"
+      },
+      {
+        "barberId": "0fed9a20-e7c3-4a46-a792-78e18b29abef",
+        "clientName": "Benchmark Cliente DW",
+        "phone": "8232964009"
+      },
+      {
+        "barberId": "b45dbc46-4d12-433a-83c9-80528533dd4b",
+        "clientName": "Benchmark Cliente DX",
+        "phone": "8232964010"
+      },
+      {
+        "barberId": "2b7848ee-07db-445f-ae50-e04b2e3ff058",
+        "clientName": "Benchmark Cliente DY",
+        "phone": "8232964011"
+      },
+      {
+        "barberId": "99f782d1-68c6-4ae9-9944-4b93bb003727",
+        "clientName": "Benchmark Cliente DZ",
+        "phone": "8232964012"
+      },
+      {
+        "barberId": "a33decd6-4561-42c9-9ebf-392489839f10",
+        "clientName": "Benchmark Cliente EA",
+        "phone": "8232964013"
+      },
+      {
+        "barberId": "1c76af2e-2821-4409-a4fe-f7449295dab6",
+        "clientName": "Benchmark Cliente EB",
+        "phone": "8232964014"
+      },
+      {
+        "barberId": "9f217b85-b881-4359-baa5-fc9929d12739",
+        "clientName": "Benchmark Cliente EC",
+        "phone": "8232964015"
+      },
+      {
+        "barberId": "833a5ce4-9cfe-44c0-b8a3-ccc7fe164ceb",
+        "clientName": "Benchmark Cliente ED",
+        "phone": "8232964016"
+      },
+      {
+        "phone": "8232964017",
+        "barberId": "d5953981-9ab5-4778-bbb7-ec7e83193578",
+        "clientName": "Benchmark Cliente EE"
+      },
+      {
+        "clientName": "Benchmark Cliente EF",
+        "phone": "8232964018",
+        "barberId": "5b438ca0-1c13-404b-9894-36d9b3238d60"
+      },
+      {
+        "phone": "8232964019",
+        "barberId": "b708fe50-93d2-40b9-9f3f-52e1d0d478db",
+        "clientName": "Benchmark Cliente EG"
+      },
+      {
+        "barberId": "49178529-e6e3-43ac-9f2c-65a7c5ea874d",
+        "clientName": "Benchmark Cliente EH",
+        "phone": "8232964020"
+      },
+      {
+        "phone": "8232964021",
+        "barberId": "90566e5d-7add-4caa-89ef-a7e2599839d2",
+        "clientName": "Benchmark Cliente EI"
+      },
+      {
+        "barberId": "e825fca3-f373-44c4-b323-d375f0734f52",
+        "clientName": "Benchmark Cliente EJ",
+        "phone": "8232964022"
+      },
+      {
+        "barberId": "9e7403e0-4e5b-4c16-b0cb-e2c237fca7ca",
+        "clientName": "Benchmark Cliente EK",
+        "phone": "8232964023"
+      },
+      {
+        "barberId": "616bba25-4a67-4f1d-b043-4b21f775bc72",
+        "clientName": "Benchmark Cliente EL",
+        "phone": "8232964024"
+      },
+      {
+        "clientName": "Benchmark Cliente EM",
+        "phone": "8232964025",
+        "barberId": "bb58993d-006d-46ee-aa70-4013134b5f2f"
+      },
+      {
+        "barberId": "ac522d53-7147-48cc-8059-12168624d6a4",
+        "clientName": "Benchmark Cliente EN",
+        "phone": "8232964026"
+      },
+      {
+        "clientName": "Benchmark Cliente EO",
+        "phone": "8232964027",
+        "barberId": "0693040a-8e5e-488b-ad38-afcadc28801f"
+      },
+      {
+        "barberId": "5d812cb0-91d2-48da-bd09-2a97dd1d06d8",
+        "clientName": "Benchmark Cliente EP",
+        "phone": "8232964028"
+      },
+      {
+        "barberId": "08c3ffb5-836b-4337-82b8-fd273b513327",
+        "clientName": "Benchmark Cliente EQ",
+        "phone": "8232964029"
+      },
+      {
+        "barberId": "866232db-f67a-4f20-a17a-fdf1d7a9ec6c",
+        "clientName": "Benchmark Cliente ER",
+        "phone": "8232964030"
+      },
+      {
+        "phone": "8232964031",
+        "barberId": "572482f1-5927-4d1d-9eba-a10516f73f53",
+        "clientName": "Benchmark Cliente ES"
+      },
+      {
+        "clientName": "Benchmark Cliente ET",
+        "phone": "8232964032",
+        "barberId": "037370d6-7600-466d-8506-c37ac1fe48db"
+      },
+      {
+        "barberId": "aee7ea91-ee27-4c81-9ec3-411a905da61d",
+        "clientName": "Benchmark Cliente EU",
+        "phone": "8232964033"
+      },
+      {
+        "phone": "8232964034",
+        "barberId": "b5d632d4-dc63-4912-9532-14d722328970",
+        "clientName": "Benchmark Cliente EV"
+      },
+      {
+        "barberId": "2d5cfabf-28d5-447f-8fe6-3966e483dbca",
+        "clientName": "Benchmark Cliente EW",
+        "phone": "8232964035"
+      },
+      {
+        "barberId": "b882498e-d5cf-479e-bf96-a555322ce585",
+        "clientName": "Benchmark Cliente EX",
+        "phone": "8232964036"
+      },
+      {
+        "phone": "8232964037",
+        "barberId": "3cf32c51-f164-4780-a4d4-190f7f4f00f9",
+        "clientName": "Benchmark Cliente EY"
+      },
+      {
+        "barberId": "3fae957c-f00c-4599-9a72-39bd40f555f6",
+        "clientName": "Benchmark Cliente EZ",
+        "phone": "8232964038"
+      },
+      {
+        "clientName": "Benchmark Cliente FA",
+        "phone": "8232964039",
+        "barberId": "a9be1c55-7a55-4832-8a83-9ba46ab4ce9f"
+      },
+      {
+        "barberId": "29c80b81-6240-48f3-8cd7-2e824b978802",
+        "clientName": "Benchmark Cliente FB",
+        "phone": "8232964040"
+      },
+      {
+        "phone": "8232964041",
+        "barberId": "fcd9ec01-cb63-4da0-82fb-8464bf8161f6",
+        "clientName": "Benchmark Cliente FC"
+      },
+      {
+        "barberId": "debef06f-7cb4-4c64-8895-0de7b2766bb9",
+        "clientName": "Benchmark Cliente FD",
+        "phone": "8232964042"
+      },
+      {
+        "barberId": "92a8f718-c1de-4846-92e4-19e06fd85d28",
+        "clientName": "Benchmark Cliente FE",
+        "phone": "8232964043"
+      },
+      {
+        "barberId": "d30a232d-f41d-426f-a007-253fcae90775",
+        "clientName": "Benchmark Cliente FF",
+        "phone": "8232964044"
+      },
+      {
+        "barberId": "fd74b884-21d9-4eef-aff8-ef0851252a9a",
+        "clientName": "Benchmark Cliente FG",
+        "phone": "8232964045"
+      },
+      {
+        "barberId": "0dbd7e24-6ce5-4c38-9ede-913610902cbb",
+        "clientName": "Benchmark Cliente FH",
+        "phone": "8232964046"
+      },
+      {
+        "phone": "8232964047",
+        "barberId": "0237c108-4ad1-4da4-86a1-cd6f0f3bcca2",
+        "clientName": "Benchmark Cliente FI"
+      },
+      {
+        "phone": "8232964048",
+        "barberId": "d40fb85e-b165-4f94-9938-1fda26491e92",
+        "clientName": "Benchmark Cliente FJ"
+      },
+      {
+        "phone": "8232964049",
+        "barberId": "7311b7e8-04aa-4e8a-b647-fa232eca8c9f",
+        "clientName": "Benchmark Cliente FK"
+      },
+      {
+        "clientName": "Benchmark Cliente FL",
+        "phone": "8232964050",
+        "barberId": "af1ebd1f-318d-4e7c-a829-f60bd5193239"
+      },
+      {
+        "barberId": "678c2128-8dc8-442c-a75b-bf4c974b303b",
+        "clientName": "Benchmark Cliente FM",
+        "phone": "8232964051"
+      },
+      {
+        "barberId": "d6a23314-718d-44f5-ae0d-bf0e26bf4a7a",
+        "clientName": "Benchmark Cliente FN",
+        "phone": "8232964052"
+      },
+      {
+        "barberId": "5ca1d2d2-6dc1-4e66-96fa-3bb119202ca0",
+        "clientName": "Benchmark Cliente FO",
+        "phone": "8232964053"
+      },
+      {
+        "barberId": "86c8a8a8-d40c-4258-9e35-275dc9e7d383",
+        "clientName": "Benchmark Cliente FP",
+        "phone": "8232964054"
+      },
+      {
+        "phone": "8232964055",
+        "barberId": "f1896e04-d887-479f-9b5a-98ef9a0a0b69",
+        "clientName": "Benchmark Cliente FQ"
+      },
+      {
+        "barberId": "756b3d90-ca0e-4e5a-9122-6c5c3e6262bf",
+        "clientName": "Benchmark Cliente FR",
+        "phone": "8232964056"
+      },
+      {
+        "barberId": "b9f1400b-e62b-4e32-97e0-364a0222a917",
+        "clientName": "Benchmark Cliente FS",
+        "phone": "8232964057"
+      },
+      {
+        "phone": "8232964058",
+        "barberId": "902a5b73-4982-4983-936c-a287ad595bd5",
+        "clientName": "Benchmark Cliente FT"
+      },
+      {
+        "barberId": "fdcdf0c9-20bd-4f2a-8d44-b30352879e30",
+        "clientName": "Benchmark Cliente FU",
+        "phone": "8232964059"
+      },
+      {
+        "phone": "8232964060",
+        "barberId": "d0db5832-313c-4880-a193-63780ba92737",
+        "clientName": "Benchmark Cliente FV"
+      },
+      {
+        "barberId": "1a92f5bd-6575-4eb6-9211-98647f9bb04b",
+        "clientName": "Benchmark Cliente FW",
+        "phone": "8232964061"
+      },
+      {
+        "clientName": "Benchmark Cliente FX",
+        "phone": "8232964062",
+        "barberId": "a54a9a02-f7d9-46a4-90e2-29a87677db76"
+      },
+      {
+        "barberId": "83dfcf81-af94-4fec-bd35-989136544bf8",
+        "clientName": "Benchmark Cliente FY",
+        "phone": "8232964063"
+      },
+      {
+        "barberId": "96a195df-b569-4b43-9b90-fdbb24e5250f",
+        "clientName": "Benchmark Cliente FZ",
+        "phone": "8232964064"
+      },
+      {
+        "barberId": "c67f6286-cb53-45cc-9ae4-4a12aba692c6",
+        "clientName": "Benchmark Cliente GA",
+        "phone": "8232964065"
+      },
+      {
+        "barberId": "af8a2cc9-88e0-4e4e-a568-ac5335b1a4ba",
+        "clientName": "Benchmark Cliente GB",
+        "phone": "8232964066"
+      },
+      {
+        "phone": "8232964067",
+        "barberId": "bf695d83-e402-4f93-974f-aab46feebe9d",
+        "clientName": "Benchmark Cliente GC"
+      },
+      {
+        "barberId": "0ae52759-e6f6-4209-a3e9-444187e2ac14",
+        "clientName": "Benchmark Cliente GD",
+        "phone": "8232964068"
+      },
+      {
+        "barberId": "11eaf90a-561c-4350-873b-325353e4bdec",
+        "clientName": "Benchmark Cliente GE",
+        "phone": "8232964069"
+      },
+      {
+        "barberId": "94243c13-5e4b-47b8-ada6-04f9112635cd",
+        "clientName": "Benchmark Cliente GF",
+        "phone": "8232964070"
+      },
+      {
+        "barberId": "87adbbc4-5a0e-41d3-8a72-20b0af640926",
+        "clientName": "Benchmark Cliente GG",
+        "phone": "8232964071"
+      },
+      {
+        "barberId": "7d18907d-b7ae-4be4-8f43-b10e07c16d95",
+        "clientName": "Benchmark Cliente GH",
+        "phone": "8232964072"
+      },
+      {
+        "barberId": "e06bc98b-6abf-41a6-9d2a-2a25ca96c5cd",
+        "clientName": "Benchmark Cliente GI",
+        "phone": "8232964073"
+      },
+      {
+        "barberId": "1ce5c830-c98a-40e6-9e40-91f724d81038",
+        "clientName": "Benchmark Cliente GJ",
+        "phone": "8232964074"
+      },
+      {
+        "phone": "8232964075",
+        "barberId": "4d5a8039-ea80-4a1f-9ca1-333f40565410",
+        "clientName": "Benchmark Cliente GK"
+      },
+      {
+        "barberId": "5e998df8-6abd-4d55-b38d-dac45be5ae22",
+        "clientName": "Benchmark Cliente GL",
+        "phone": "8232964076"
+      },
+      {
+        "phone": "8232964077",
+        "barberId": "f2b73d16-a8ab-47d1-b3da-2e48d511ce78",
+        "clientName": "Benchmark Cliente GM"
+      },
+      {
+        "clientName": "Benchmark Cliente GN",
+        "phone": "8232964078",
+        "barberId": "d62b3a3b-eda9-432c-9689-c911fff2b64d"
+      },
+      {
+        "phone": "8232964079",
+        "barberId": "b8fead99-eb91-4592-be03-6e7eb974d666",
+        "clientName": "Benchmark Cliente GO"
+      },
+      {
+        "barberId": "10d48d99-907a-4ca8-8105-afc144c1f923",
+        "clientName": "Benchmark Cliente GP",
+        "phone": "8232964080"
+      },
+      {
+        "barberId": "2123e0de-23f3-4b62-a3ba-d5f91eadc8ea",
+        "clientName": "Benchmark Cliente GQ",
+        "phone": "8232964081"
+      },
+      {
+        "barberId": "bbfdf956-5ed8-4696-a770-cb32e47845da",
+        "clientName": "Benchmark Cliente GR",
+        "phone": "8232964082"
+      },
+      {
+        "barberId": "fe07c87c-fc78-430b-afc1-a4d451278e42",
+        "clientName": "Benchmark Cliente GS",
+        "phone": "8232964083"
+      },
+      {
+        "phone": "8232964084",
+        "barberId": "ce09d2a8-eac5-423d-8fd0-29eee7b2cc86",
+        "clientName": "Benchmark Cliente GT"
+      },
+      {
+        "barberId": "d5553be1-aee7-4596-ab55-5f88bd0e4e07",
+        "clientName": "Benchmark Cliente GU",
+        "phone": "8232964085"
+      },
+      {
+        "barberId": "96cb08e3-3e4a-4b6f-948f-774dba7c8c62",
+        "clientName": "Benchmark Cliente GV",
+        "phone": "8232964086"
+      },
+      {
+        "barberId": "dbca9249-ffcd-41e1-935c-d46827ec7160",
+        "clientName": "Benchmark Cliente GW",
+        "phone": "8232964087"
+      },
+      {
+        "barberId": "8fbbec18-c5b8-4673-a450-d12d5420154f",
+        "clientName": "Benchmark Cliente GX",
+        "phone": "8232964088"
+      },
+      {
+        "clientName": "Benchmark Cliente GY",
+        "phone": "8232964089",
+        "barberId": "ac342327-dbf5-4358-8234-76594757a87d"
+      },
+      {
+        "barberId": "3d6c5608-50d1-44a2-b889-cf92ea666000",
+        "clientName": "Benchmark Cliente GZ",
+        "phone": "8232964090"
+      },
+      {
+        "barberId": "4d117305-0359-413b-89d2-8d19cdbfaf83",
+        "clientName": "Benchmark Cliente HA",
+        "phone": "8232964091"
+      },
+      {
+        "clientName": "Benchmark Cliente HB",
+        "phone": "8232964092",
+        "barberId": "d7e550e6-b6d7-44e8-821a-9bd74b4e8ff7"
+      },
+      {
+        "barberId": "ed3e7eb7-9c8a-49ed-8e28-89acf8281bbf",
+        "clientName": "Benchmark Cliente HC",
+        "phone": "8232964093"
+      },
+      {
+        "phone": "8232964094",
+        "barberId": "593a7378-1218-4e56-bddd-ae40f1f72c92",
+        "clientName": "Benchmark Cliente HD"
+      },
+      {
+        "barberId": "25d51ed0-18db-4983-89ac-6711a41b527a",
+        "clientName": "Benchmark Cliente HE",
+        "phone": "8232964095"
+      },
+      {
+        "barberId": "350b2852-83f4-486f-815e-64920b5672d9",
+        "clientName": "Benchmark Cliente HF",
+        "phone": "8232964096"
+      },
+      {
+        "phone": "8232964097",
+        "barberId": "1543d459-c86e-4015-8f61-df5bebf0f23c",
+        "clientName": "Benchmark Cliente HG"
+      },
+      {
+        "barberId": "500f16e6-82b0-49d7-9e82-497d59043163",
+        "clientName": "Benchmark Cliente HH",
+        "phone": "8232964098"
+      },
+      {
+        "clientName": "Benchmark Cliente HI",
+        "phone": "8232964099",
+        "barberId": "e25c8aa4-282a-4b6f-b4aa-a394e22bcf3c"
+      },
+      {
+        "clientName": "Benchmark Cliente HJ",
+        "phone": "8232964100",
+        "barberId": "aebbe454-4ff1-47f5-af1b-a0a2a3463436"
+      },
+      {
+        "phone": "8232964101",
+        "barberId": "0fffee6e-1dbc-4b11-be51-1ec018590f8e",
+        "clientName": "Benchmark Cliente HK"
+      },
+      {
+        "phone": "8232964102",
+        "barberId": "bfa4aaf2-e948-4779-afc2-b3ec1f8ce927",
+        "clientName": "Benchmark Cliente HL"
+      },
+      {
+        "barberId": "792c7122-2560-47bf-a2b2-b1e8c754407b",
+        "clientName": "Benchmark Cliente HM",
+        "phone": "8232964103"
+      },
+      {
+        "phone": "8232964104",
+        "barberId": "0dcbe095-b399-41d9-beb7-a07a71d74a33",
+        "clientName": "Benchmark Cliente HN"
+      },
+      {
+        "barberId": "c90b8539-2a11-44f5-a27c-51a726736587",
+        "clientName": "Benchmark Cliente HO",
+        "phone": "8232964105"
+      },
+      {
+        "barberId": "909f479f-277d-4332-851b-568c31d11a68",
+        "clientName": "Benchmark Cliente HP",
+        "phone": "8232964106"
+      },
+      {
+        "phone": "8232964107",
+        "barberId": "2470144b-1848-487e-a729-63df22676fb7",
+        "clientName": "Benchmark Cliente HQ"
+      },
+      {
+        "barberId": "cca45b6c-1ce5-4abd-935c-504a63906897",
+        "clientName": "Benchmark Cliente HR",
+        "phone": "8232964108"
+      },
+      {
+        "phone": "8232964109",
+        "barberId": "e8a2245b-31c7-416d-8859-a76cf6e73803",
+        "clientName": "Benchmark Cliente HS"
+      },
+      {
+        "barberId": "8675c9eb-9ff1-4876-b2ad-47c5566a16f5",
+        "clientName": "Benchmark Cliente HT",
+        "phone": "8232964110"
+      },
+      {
+        "barberId": "a7dea947-a9e5-462b-930b-5f9450469c79",
+        "clientName": "Benchmark Cliente HU",
+        "phone": "8232964111"
+      },
+      {
+        "barberId": "a3e35ccc-262b-4d42-847b-bda6351f0229",
+        "clientName": "Benchmark Cliente HV",
+        "phone": "8232964112"
+      },
+      {
+        "barberId": "c05c07e5-5a09-4033-98ec-f7a33de9a85c",
+        "clientName": "Benchmark Cliente HW",
+        "phone": "8232964113"
+      },
+      {
+        "barberId": "55c1ab84-f28d-4eb4-84da-d3650ee1f53c",
+        "clientName": "Benchmark Cliente HX",
+        "phone": "8232964114"
+      },
+      {
+        "barberId": "afb5f9d7-5ce0-4c68-ab07-45254e952ae2",
+        "clientName": "Benchmark Cliente HY",
+        "phone": "8232964115"
+      },
+      {
+        "barberId": "b66bc188-7f97-44dd-9d14-106d004b033f",
+        "clientName": "Benchmark Cliente HZ",
+        "phone": "8232964116"
+      },
+      {
+        "phone": "8232964117",
+        "barberId": "d7bf898e-3c0f-476e-a842-60715cb6cb6c",
+        "clientName": "Benchmark Cliente IA"
+      },
+      {
+        "phone": "8232964118",
+        "barberId": "d37a7b70-666a-4a4f-8892-9f22b74ce542",
+        "clientName": "Benchmark Cliente IB"
+      },
+      {
+        "barberId": "fae2cbc1-4124-43e3-ac48-db468314234a",
+        "clientName": "Benchmark Cliente IC",
+        "phone": "8232964119"
+      },
+      {
+        "barberId": "295355cc-c6da-471c-ab66-4358a4200363",
+        "clientName": "Benchmark Cliente ID",
+        "phone": "8232964120"
+      },
+      {
+        "barberId": "c51923ae-3c90-4f4b-9928-423487a672c9",
+        "clientName": "Benchmark Cliente IE",
+        "phone": "8232964121"
+      },
+      {
+        "barberId": "e85bdd69-f54b-4e21-982f-073e4ef7b7da",
+        "clientName": "Benchmark Cliente IF",
+        "phone": "8232964122"
+      },
+      {
+        "barberId": "a1a68601-5d71-4e4c-a145-a9dda49d8598",
+        "clientName": "Benchmark Cliente IG",
+        "phone": "8232964123"
+      },
+      {
+        "barberId": "fd020616-08cd-4ee6-8443-84f1b3635743",
+        "clientName": "Benchmark Cliente IH",
+        "phone": "8232964124"
+      },
+      {
+        "phone": "8232964125",
+        "barberId": "6cbb01b7-22ce-4a7e-bcad-52bd93a19103",
+        "clientName": "Benchmark Cliente II"
+      },
+      {
+        "barberId": "1919f90d-b465-4d47-a7a5-b6a0cf6964a3",
+        "clientName": "Benchmark Cliente IJ",
+        "phone": "8232964126"
+      },
+      {
+        "phone": "8232964127",
+        "barberId": "3938b08f-a42d-47e9-a67d-bef7339af5c8",
+        "clientName": "Benchmark Cliente IK"
+      },
+      {
+        "barberId": "f0c725df-f508-4861-9de8-98bd67dae333",
+        "clientName": "Benchmark Cliente IL",
+        "phone": "8232964128"
+      },
+      {
+        "barberId": "19487ead-51c9-4e3f-b150-f5ebbbb68eb7",
+        "clientName": "Benchmark Cliente IM",
+        "phone": "8232964129"
+      },
+      {
+        "barberId": "64f852d3-02ab-4f8d-9880-2d9b3d06e9ba",
+        "clientName": "Benchmark Cliente IN",
+        "phone": "8232964130"
+      },
+      {
+        "barberId": "e71322c2-b71a-4c46-854b-96400680ee07",
+        "clientName": "Benchmark Cliente IO",
+        "phone": "8232964131"
+      },
+      {
+        "clientName": "Benchmark Cliente IP",
+        "phone": "8232964132",
+        "barberId": "ac576ae8-fd9a-4d69-909c-29d024649c2d"
+      },
+      {
+        "barberId": "0046c2b1-e271-4808-9292-622c020639f3",
+        "clientName": "Benchmark Cliente IQ",
+        "phone": "8232964133"
+      },
+      {
+        "barberId": "17f60728-0a83-4cd1-beeb-5211d9cde694",
+        "clientName": "Benchmark Cliente IR",
+        "phone": "8232964134"
+      },
+      {
+        "barberId": "ab291021-afb0-416c-830f-23efc93767ef",
+        "clientName": "Benchmark Cliente IS",
+        "phone": "8232964135"
+      },
+      {
+        "phone": "8232964136",
+        "barberId": "11ee78c5-433f-4ddb-b825-4894a48d94b1",
+        "clientName": "Benchmark Cliente IT"
+      },
+      {
+        "barberId": "8300f731-34cc-4f84-9939-a61a71aa23ec",
+        "clientName": "Benchmark Cliente IU",
+        "phone": "8232964137"
+      },
+      {
+        "barberId": "32e61d9a-5680-408d-b823-8907a2cb30b6",
+        "clientName": "Benchmark Cliente IV",
+        "phone": "8232964138"
+      },
+      {
+        "barberId": "1b78e66a-3e9a-40d4-9595-7579d09e1228",
+        "clientName": "Benchmark Cliente IW",
+        "phone": "8232964139"
+      },
+      {
+        "phone": "8232964140",
+        "barberId": "ea400a8f-eb33-4fcd-96af-8afd0a156c0e",
+        "clientName": "Benchmark Cliente IX"
+      },
+      {
+        "barberId": "b553d5ac-b653-4a1c-83b1-beb3d2f4cecb",
+        "clientName": "Benchmark Cliente IY",
+        "phone": "8232964141"
+      },
+      {
+        "barberId": "ceee631c-2627-4cd6-87eb-a03609a205ac",
+        "clientName": "Benchmark Cliente IZ",
+        "phone": "8232964142"
+      },
+      {
+        "barberId": "da61f9d4-583c-4b1f-a3bf-91e6cc50f55c",
+        "clientName": "Benchmark Cliente JA",
+        "phone": "8232964143"
+      },
+      {
+        "barberId": "63927552-6fc8-421f-9cf8-07fa284065ab",
+        "clientName": "Benchmark Cliente JB",
+        "phone": "8232964144"
+      },
+      {
+        "barberId": "59805023-ac1d-48de-a71c-5ab0879134b7",
+        "clientName": "Benchmark Cliente JC",
+        "phone": "8232964145"
+      },
+      {
+        "barberId": "ef3cdf69-2c38-4226-9e68-25d5a0d025e7",
+        "clientName": "Benchmark Cliente JD",
+        "phone": "8232964146"
+      },
+      {
+        "barberId": "e35b2d22-28a8-4321-8901-fe0b1cf91f30",
+        "clientName": "Benchmark Cliente JE",
+        "phone": "8232964147"
+      },
+      {
+        "barberId": "5a34ba17-e074-475b-8958-6dd54a214cf2",
+        "clientName": "Benchmark Cliente JF",
+        "phone": "8232964148"
+      },
+      {
+        "barberId": "037eaf6a-152f-40d7-b60a-217194d09480",
+        "clientName": "Benchmark Cliente JG",
+        "phone": "8232964149"
+      },
+      {
+        "barberId": "876721ea-026a-429d-be1f-94a8c41852f1",
+        "clientName": "Benchmark Cliente JH",
+        "phone": "8232964150"
+      },
+      {
+        "barberId": "0ecb5d1f-275b-4c06-9203-520d23a02f20",
+        "clientName": "Benchmark Cliente JI",
+        "phone": "8232964151"
+      },
+      {
+        "barberId": "f979eafa-8fe5-4c84-a5f3-f740db02d0f0",
+        "clientName": "Benchmark Cliente JJ",
+        "phone": "8232964152"
+      },
+      {
+        "barberId": "ac835b87-6f1d-4aee-b1ec-2e92c4acb6f8",
+        "clientName": "Benchmark Cliente JK",
+        "phone": "8232964153"
+      },
+      {
+        "phone": "8232964154",
+        "barberId": "ebfea637-746b-476e-97f8-df99df2bd5cf",
+        "clientName": "Benchmark Cliente JL"
+      },
+      {
+        "barberId": "3e3d8f01-17f3-4930-a390-21f129619c89",
+        "clientName": "Benchmark Cliente JM",
+        "phone": "8232964155"
+      },
+      {
+        "barberId": "e4575e5a-fcbf-4f35-8e78-84dc998483dd",
+        "clientName": "Benchmark Cliente JN",
+        "phone": "8232964156"
+      },
+      {
+        "barberId": "3f79d9f9-50fd-421a-b69e-422e79ec72cf",
+        "clientName": "Benchmark Cliente JO",
+        "phone": "8232964157"
+      },
+      {
+        "barberId": "61c7cbf1-1dc0-43e3-a752-11f428f6a496",
+        "clientName": "Benchmark Cliente JP",
+        "phone": "8232964158"
+      },
+      {
+        "barberId": "c73abec3-a862-4d9d-98b6-150d9ef52ad2",
+        "clientName": "Benchmark Cliente JQ",
+        "phone": "8232964159"
+      },
+      {
+        "clientName": "Benchmark Cliente JR",
+        "phone": "8232964160",
+        "barberId": "23220930-29e1-4297-a931-241bf83e202d"
+      },
+      {
+        "barberId": "18aa8e55-df7c-4903-950b-35c3e20adb76",
+        "clientName": "Benchmark Cliente JS",
+        "phone": "8232964161"
+      },
+      {
+        "barberId": "ecbcb268-384c-49e8-8b65-bcf96c5ef34f",
+        "clientName": "Benchmark Cliente JT",
+        "phone": "8232964162"
+      },
+      {
+        "barberId": "bc480e86-0984-473b-bedb-713552fec417",
+        "clientName": "Benchmark Cliente JU",
+        "phone": "8232964163"
+      },
+      {
+        "barberId": "94f455e3-1dc1-4146-9212-7008841f16e3",
+        "clientName": "Benchmark Cliente JV",
+        "phone": "8232964164"
+      },
+      {
+        "barberId": "380b4063-5a87-44e8-9ae8-a30017034e40",
+        "clientName": "Benchmark Cliente JW",
+        "phone": "8232964165"
+      },
+      {
+        "barberId": "7524a58a-916d-446e-9100-2d80221e5b68",
+        "clientName": "Benchmark Cliente JX",
+        "phone": "8232964166"
+      },
+      {
+        "barberId": "9884df50-e7a6-4123-a2a2-7f1e46b5ab96",
+        "clientName": "Benchmark Cliente JY",
+        "phone": "8232964167"
+      },
+      {
+        "barberId": "eb18f27a-1319-46b9-ba81-25a5ba4257f7",
+        "clientName": "Benchmark Cliente JZ",
+        "phone": "8232964168"
+      },
+      {
+        "barberId": "aa4e460b-34f2-4b1a-b605-2fecc6363804",
+        "clientName": "Benchmark Cliente KA",
+        "phone": "8232964169"
+      },
+      {
+        "barberId": "834f821b-3089-42f3-b345-82e44f5fa27e",
+        "clientName": "Benchmark Cliente KB",
+        "phone": "8232964170"
+      },
+      {
+        "barberId": "3fc9094d-7f56-4709-9bbf-19461ba3fd1f",
+        "clientName": "Benchmark Cliente KC",
+        "phone": "8232964171"
+      },
+      {
+        "barberId": "ff3ed232-32a9-456c-b1c3-d6333df9c63b",
+        "clientName": "Benchmark Cliente KD",
+        "phone": "8232964172"
+      },
+      {
+        "barberId": "b5f822af-066e-4d7c-9484-1e7933ab876a",
+        "clientName": "Benchmark Cliente KE",
+        "phone": "8232964173"
+      },
+      {
+        "barberId": "0563e255-ad3c-4b39-bcd2-c9c9de201096",
+        "clientName": "Benchmark Cliente KF",
+        "phone": "8232964174"
+      },
+      {
+        "barberId": "2d8e166c-2106-47dd-a8b9-2a673213856d",
+        "clientName": "Benchmark Cliente KG",
+        "phone": "8232964175"
+      },
+      {
+        "barberId": "a14d4c91-80d1-470b-902b-dfc43c082440",
+        "clientName": "Benchmark Cliente KH",
+        "phone": "8232964176"
+      },
+      {
+        "clientName": "Benchmark Cliente KI",
+        "phone": "8232964177",
+        "barberId": "b9a5e514-9b83-4d94-80c8-5f5c9f1d2273"
+      },
+      {
+        "barberId": "97ca8b78-58de-4678-aa7d-bc0a51467d35",
+        "clientName": "Benchmark Cliente KJ",
+        "phone": "8232964178"
+      },
+      {
+        "barberId": "4efea3c6-e2f7-48b1-86a4-4b8b32facfb1",
+        "clientName": "Benchmark Cliente KK",
+        "phone": "8232964179"
+      },
+      {
+        "barberId": "658893c2-f24e-486a-8786-c3a208c4a4a9",
+        "clientName": "Benchmark Cliente KL",
+        "phone": "8232964180"
+      },
+      {
+        "barberId": "1c218321-7516-4f38-8ab7-20a70f3125a5",
+        "clientName": "Benchmark Cliente KM",
+        "phone": "8232964181"
+      },
+      {
+        "barberId": "b480bd41-3bcd-42b3-b23e-810cfad3768d",
+        "clientName": "Benchmark Cliente KN",
+        "phone": "8232964182"
+      }
+    ],
+    "serviceId": "00000000-0000-4000-8000-000000000001",
+    "token": "<token removido>"
+  }
+}

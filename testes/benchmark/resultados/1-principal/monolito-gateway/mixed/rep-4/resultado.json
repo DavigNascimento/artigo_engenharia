@@ -1,0 +1,8 @@
+{
+  "arquitetura": "monolito-gateway",
+  "cenario": "mixed",
+  "repeticao": 4,
+  "tempoAteProntoMs": 4910.783183999825,
+  "aquecimentoCodigo": 0,
+  "k6Codigo": 0
+}

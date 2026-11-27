@@ -1,0 +1,9 @@
+{
+  "arquitetura": "microsservicos",
+  "cenario": "ramp",
+  "repeticao": 1,
+  "tempoAteProntoMs": 11202.903097000002,
+  "aquecimentoCodigo": 100,
+  "k6Codigo": 100,
+  "erro": "time=\"2026-11-27T15:14:58Z\" level=error msg=\"setup() execution timed out after 60 seconds\" hint=\"You can increase the time limit via the setupTimeout option\"\n"
+}
