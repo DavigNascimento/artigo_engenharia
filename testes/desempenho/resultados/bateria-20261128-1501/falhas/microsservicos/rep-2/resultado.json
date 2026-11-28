@@ -1,0 +1,20 @@
+{
+  "teste": "falhas",
+  "arquitetura": "microsservicos",
+  "rotulo": "microsservicos",
+  "repeticao": 2,
+  "inicio": "2026-11-28T20:50:36.783Z",
+  "tempoAteProntoMs": 18223.205699998885,
+  "containers": 8,
+  "k6InicioEpochMs": 1795899055939,
+  "medicaoInicioEpochMs": 1795899071661,
+  "eventos": {
+    "componente": "pagamentos",
+    "quedaEpochMs": 1795899131669,
+    "quedaConcluidaEpochMs": 1795899132686,
+    "religarEpochMs": 1795899182699,
+    "religadoEpochMs": 1795899184740
+  },
+  "k6Codigo": 99,
+  "fim": "2026-11-28T20:54:14.187Z"
+}

@@ -1,0 +1,12 @@
+{
+  "teste": "estresse",
+  "arquitetura": "microsservicos",
+  "rotulo": "microsservicos",
+  "repeticao": 1,
+  "inicio": "2026-11-28T18:43:02.093Z",
+  "tempoAteProntoMs": 17894.153099999763,
+  "containers": 8,
+  "k6InicioEpochMs": 1795891400884,
+  "k6Codigo": 99,
+  "fim": "2026-11-28T18:50:17.326Z"
+}

@@ -1,0 +1,12 @@
+{
+  "teste": "carga",
+  "arquitetura": "microsservicos",
+  "rotulo": "microsservicos",
+  "repeticao": 3,
+  "inicio": "2026-11-28T18:30:29.786Z",
+  "tempoAteProntoMs": 19982.6632999999,
+  "containers": 8,
+  "k6InicioEpochMs": 1795890650691,
+  "k6Codigo": 0,
+  "fim": "2026-11-28T18:36:43.656Z"
+}

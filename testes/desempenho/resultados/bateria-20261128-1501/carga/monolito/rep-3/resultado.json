@@ -1,0 +1,12 @@
+{
+  "teste": "carga",
+  "arquitetura": "monolito",
+  "rotulo": "monolito",
+  "repeticao": 3,
+  "inicio": "2026-11-28T18:24:51.656Z",
+  "tempoAteProntoMs": 6801.071500000078,
+  "containers": 2,
+  "k6InicioEpochMs": 1795890299499,
+  "k6Codigo": 0,
+  "fim": "2026-11-28T18:30:27.991Z"
+}

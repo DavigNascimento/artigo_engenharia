@@ -1,0 +1,15 @@
+{
+  "teste": "escalabilidade",
+  "arquitetura": "microsservicos",
+  "rotulo": "microsservicos-x3",
+  "repeticao": 2,
+  "inicio": "2026-11-28T20:14:11.708Z",
+  "tempoAteProntoMs": 19449.15490000043,
+  "replicas": 3,
+  "servicoEscalado": "agendamento",
+  "cpuPorReplica": 0.35,
+  "containers": 10,
+  "k6InicioEpochMs": 1795896881959,
+  "k6Codigo": 0,
+  "fim": "2026-11-28T20:17:31.606Z"
+}

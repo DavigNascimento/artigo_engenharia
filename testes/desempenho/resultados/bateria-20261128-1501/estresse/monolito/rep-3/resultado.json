@@ -1,0 +1,12 @@
+{
+  "teste": "estresse",
+  "arquitetura": "monolito",
+  "rotulo": "monolito",
+  "repeticao": 3,
+  "inicio": "2026-11-28T19:04:14.049Z",
+  "tempoAteProntoMs": 5196.524399999995,
+  "containers": 2,
+  "k6InicioEpochMs": 1795892660110,
+  "k6Codigo": 0,
+  "fim": "2026-11-28T19:10:27.849Z"
+}

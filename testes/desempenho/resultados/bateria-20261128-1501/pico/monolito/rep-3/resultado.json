@@ -1,0 +1,12 @@
+{
+  "teste": "pico",
+  "arquitetura": "monolito",
+  "rotulo": "monolito",
+  "repeticao": 3,
+  "inicio": "2026-11-28T19:38:31.534Z",
+  "tempoAteProntoMs": 5366.785299999639,
+  "containers": 2,
+  "k6InicioEpochMs": 1795894717774,
+  "k6Codigo": 0,
+  "fim": "2026-11-28T19:42:59.174Z"
+}

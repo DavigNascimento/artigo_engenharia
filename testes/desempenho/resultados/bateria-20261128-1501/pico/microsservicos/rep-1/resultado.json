@@ -1,0 +1,12 @@
+{
+  "teste": "pico",
+  "arquitetura": "microsservicos",
+  "rotulo": "microsservicos",
+  "repeticao": 1,
+  "inicio": "2026-11-28T19:22:18.747Z",
+  "tempoAteProntoMs": 17835.67970000021,
+  "containers": 8,
+  "k6InicioEpochMs": 1795893757866,
+  "k6Codigo": 99,
+  "fim": "2026-11-28T19:28:02.638Z"
+}

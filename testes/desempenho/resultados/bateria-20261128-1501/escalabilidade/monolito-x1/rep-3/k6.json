@@ -1,0 +1,804 @@
+{
+ "root_group": {
+  "groups": [],
+  "checks": [
+   {
+    "name": "listar serviços 200",
+    "path": "::listar serviços 200",
+    "id": "7b2119f94d9b16e96e0460f5c115fd9b",
+    "passes": 11050,
+    "fails": 0
+   },
+   {
+    "name": "criar agendamento 201",
+    "path": "::criar agendamento 201",
+    "id": "6916460e476b1932006b3875297ee125",
+    "passes": 11050,
+    "fails": 0
+   },
+   {
+    "name": "cancelar agendamento 200",
+    "path": "::cancelar agendamento 200",
+    "id": "499899f93062a0237587e3cd5633fbaa",
+    "passes": 11050,
+    "fails": 0
+   }
+  ],
+  "name": "",
+  "path": "",
+  "id": "d41d8cd98f00b204e9800998ecf8427e"
+ },
+ "options": {
+  "summaryTrendStats": [
+   "avg",
+   "min",
+   "med",
+   "p(90)",
+   "p(95)",
+   "p(99)",
+   "max"
+  ],
+  "summaryTimeUnit": "",
+  "noColor": true
+ },
+ "state": {
+  "isStdOutTTY": false,
+  "isStdErrTTY": false,
+  "testRunDurationMs": 143402.723994
+ },
+ "metrics": {
+  "http_req_connecting": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 0.005860127038084352,
+    "min": 0,
+    "med": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "max": 19.655777
+   }
+  },
+  "http_req_duration{fase:medicao,endpoint:cancelar_agendamento}": {
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 299.4510868499999,
+    "p(99)": 383.13402478999933,
+    "max": 643.21611,
+    "avg": 191.3961730474016,
+    "min": 4.736867,
+    "med": 192.115184,
+    "p(90)": 272.01340910000005
+   }
+  },
+  "data_sent": {
+   "type": "counter",
+   "contains": "data",
+   "values": {
+    "count": 12667901,
+    "rate": 88337.9384099428
+   }
+  },
+  "vus": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 50,
+    "min": 0,
+    "max": 50
+   }
+  },
+  "http_req_failed{fase:medicao,endpoint:criar_agendamento}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 10780
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed{fase:medicao,endpoint:cancelar_agendamento}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 10780
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{fase:medicao}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 32340,
+    "rate": 225.51872864948584
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_reqs{fase:medicao,endpoint:criar_agendamento}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "rate": 75.17290954982862,
+    "count": 10780
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "checks": {
+   "contains": "default",
+   "values": {
+    "rate": 1,
+    "passes": 33150,
+    "fails": 0
+   },
+   "type": "rate"
+  },
+  "http_req_failed{fase:medicao,endpoint:listar_servicos}": {
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   },
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 10780
+   }
+  },
+  "http_req_receiving": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 0.32726959999999977,
+    "p(99)": 0.6077561499999976,
+    "max": 11.718174,
+    "avg": 0.14798970335719916,
+    "min": 0.007999,
+    "med": 0.1149765,
+    "p(90)": 0.26131220000000016
+   }
+  },
+  "http_reqs{fase:medicao,endpoint:consultar_pagamento}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 0,
+    "rate": 0
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "vus_max": {
+   "type": "gauge",
+   "contains": "default",
+   "values": {
+    "value": 50,
+    "min": 50,
+    "max": 50
+   }
+  },
+  "http_req_duration{fase:medicao,endpoint:consultar_pagamento}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "min": 0,
+    "med": 0,
+    "p(90)": 0,
+    "p(95)": 0,
+    "p(99)": 0,
+    "max": 0,
+    "avg": 0
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_sending": {
+   "contains": "time",
+   "values": {
+    "min": 0.002839,
+    "med": 0.0251565,
+    "p(90)": 0.1019995,
+    "p(95)": 0.13207855,
+    "p(99)": 0.21293349999999983,
+    "max": 5.39604,
+    "avg": 0.042959891883761335
+   },
+   "type": "trend"
+  },
+  "http_req_failed{fase:medicao,endpoint:consultar_pagamento}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 0
+   },
+   "thresholds": {
+    "rate>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_failed{fase:medicao}": {
+   "type": "rate",
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 32340
+   },
+   "thresholds": {
+    "rate<0.01": {
+     "ok": true
+    }
+   }
+  },
+  "dropped_iterations": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 0,
+    "rate": 0
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 700.453523,
+    "avg": 180.8743385163655,
+    "min": 1.116993,
+    "med": 180.13599,
+    "p(90)": 310.31919980000004,
+    "p(95)": 357.69262224999983,
+    "p(99)": 444.4880986399991
+   }
+  },
+  "http_req_waiting": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 700.424915,
+    "avg": 180.68338892112234,
+    "min": 1.036807,
+    "med": 179.952347,
+    "p(90)": 310.0996544,
+    "p(95)": 357.52060644999995,
+    "p(99)": 444.3725905199995
+   }
+  },
+  "http_reqs{fase:medicao,endpoint:listar_servicos}": {
+   "values": {
+    "count": 10780,
+    "rate": 75.17290954982862
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter",
+   "contains": "default"
+  },
+  "http_req_blocked": {
+   "contains": "time",
+   "values": {
+    "avg": 0.014840227423139342,
+    "min": 0.000704,
+    "med": 0.006923,
+    "p(90)": 0.012649900000000002,
+    "p(95)": 0.015186849999999991,
+    "p(99)": 0.04965735999999964,
+    "max": 19.702896
+   },
+   "type": "trend"
+  },
+  "http_req_failed": {
+   "contains": "default",
+   "values": {
+    "rate": 0,
+    "passes": 0,
+    "fails": 33242
+   },
+   "type": "rate"
+  },
+  "http_req_duration{expected_response:true}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "med": 180.13599,
+    "p(90)": 310.31919980000004,
+    "p(95)": 357.69262224999983,
+    "p(99)": 444.4880986399991,
+    "max": 700.453523,
+    "avg": 180.8743385163655,
+    "min": 1.116993
+   }
+  },
+  "http_reqs{fase:medicao,endpoint:cancelar_agendamento}": {
+   "contains": "default",
+   "values": {
+    "count": 10780,
+    "rate": 75.17290954982862
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   },
+   "type": "counter"
+  },
+  "iterations{scenario:medicao}": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 10780,
+    "rate": 75.17290954982862
+   },
+   "thresholds": {
+    "count>=0": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_duration{fase:medicao}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 445.9530918600001,
+    "max": 700.453523,
+    "avg": 185.32081414267245,
+    "min": 1.946142,
+    "med": 184.344777,
+    "p(90)": 311.65160810000003,
+    "p(95)": 359.24558629999996
+   },
+   "thresholds": {
+    "p(95)<3000": {
+     "ok": true
+    }
+   }
+  },
+  "http_req_tls_handshaking": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(95)": 0,
+    "p(99)": 0,
+    "max": 0,
+    "avg": 0,
+    "min": 0,
+    "med": 0,
+    "p(90)": 0
+   }
+  },
+  "iteration_duration": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "p(99)": 855.5704928500002,
+    "max": 1299.725746,
+    "avg": 557.4580834844354,
+    "min": 102.271534,
+    "med": 551.8911905,
+    "p(90)": 700.0281441,
+    "p(95)": 759.26386635
+   }
+  },
+  "iterations": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 11050,
+    "rate": 77.05571897269074
+   }
+  },
+  "data_received": {
+   "contains": "data",
+   "values": {
+    "count": 19618402,
+    "rate": 136806.34128554515
+   },
+   "type": "counter"
+  },
+  "http_req_duration{fase:medicao,endpoint:criar_agendamento}": {
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   },
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "max": 700.453523,
+    "avg": 276.2865287776421,
+    "min": 17.917439,
+    "med": 276.9502725,
+    "p(90)": 374.71854640000004,
+    "p(95)": 406.95411365,
+    "p(99)": 492.11960199
+   }
+  },
+  "http_reqs": {
+   "type": "counter",
+   "contains": "default",
+   "values": {
+    "count": 33242,
+    "rate": 231.8087067954919
+   }
+  },
+  "http_req_duration{fase:medicao,endpoint:listar_servicos}": {
+   "type": "trend",
+   "contains": "time",
+   "values": {
+    "avg": 88.27974060296816,
+    "min": 1.946142,
+    "med": 88.63215500000001,
+    "p(90)": 134.77260990000002,
+    "p(95)": 162.09483174999997,
+    "p(99)": 228.1110659799994,
+    "max": 664.172764
+   },
+   "thresholds": {
+    "max>=0": {
+     "ok": true
+    }
+   }
+  }
+ },
+ "setup_data": {
+  "data": "2026-12-01",
+  "fixtures": [
+   {
+    "nome": "Perf Cliente A",
+    "telefone": "8217550461",
+    "barbeiroId": "d0bc3b1a-000c-472d-84a8-137ddb3bb4db"
+   },
+   {
+    "barbeiroId": "10748762-0aab-46c1-8e03-cf816a59c3bf",
+    "nome": "Perf Cliente A",
+    "telefone": "8217550461"
+   },
+   {
+    "nome": "Perf Cliente B",
+    "telefone": "8217550462",
+    "barbeiroId": "8853ee7a-f5b6-4272-a823-793c4c36ca72"
+   },
+   {
+    "barbeiroId": "471757a0-83c7-4d0f-8375-0ff9ff46e068",
+    "nome": "Perf Cliente B",
+    "telefone": "8217550462"
+   },
+   {
+    "telefone": "8217550463",
+    "barbeiroId": "6a748d7e-4bda-4bc2-b868-43fcc1457562",
+    "nome": "Perf Cliente C"
+   },
+   {
+    "barbeiroId": "62e74490-c40b-4d6c-bdce-c0aeaf3c4225",
+    "nome": "Perf Cliente C",
+    "telefone": "8217550463"
+   },
+   {
+    "barbeiroId": "55b8701b-0559-4197-9e87-02deb1cdd359",
+    "nome": "Perf Cliente D",
+    "telefone": "8217550464"
+   },
+   {
+    "barbeiroId": "2d9f5f9f-04c7-4460-ba9a-158a98c5894d",
+    "nome": "Perf Cliente D",
+    "telefone": "8217550464"
+   },
+   {
+    "barbeiroId": "6c229bcf-5c31-49f7-a310-91cb4e891323",
+    "nome": "Perf Cliente E",
+    "telefone": "8217550465"
+   },
+   {
+    "barbeiroId": "a3516e90-3ad1-44b9-8e79-4e79935db689",
+    "nome": "Perf Cliente E",
+    "telefone": "8217550465"
+   },
+   {
+    "nome": "Perf Cliente F",
+    "telefone": "8217550466",
+    "barbeiroId": "7ae8da54-a6c2-4fae-87bc-db9bad35e755"
+   },
+   {
+    "barbeiroId": "d29dd381-32c3-4a87-a801-02ae91a5470d",
+    "nome": "Perf Cliente F",
+    "telefone": "8217550466"
+   },
+   {
+    "barbeiroId": "c8c40492-f3b7-4bce-8ba1-0c674e921b71",
+    "nome": "Perf Cliente G",
+    "telefone": "8217550467"
+   },
+   {
+    "barbeiroId": "bb9661a1-a8de-44c6-8432-83349cbf092d",
+    "nome": "Perf Cliente G",
+    "telefone": "8217550467"
+   },
+   {
+    "barbeiroId": "05bd5d34-ec40-4b41-97c4-03b2d65e1f9d",
+    "nome": "Perf Cliente H",
+    "telefone": "8217550468"
+   },
+   {
+    "barbeiroId": "012605ad-6120-4ee8-88bc-61b443ca097d",
+    "nome": "Perf Cliente H",
+    "telefone": "8217550468"
+   },
+   {
+    "barbeiroId": "760b6a9d-3e17-421b-b0e1-9ab623d8abc7",
+    "nome": "Perf Cliente I",
+    "telefone": "8217550469"
+   },
+   {
+    "telefone": "8217550469",
+    "barbeiroId": "71d8d8f2-5449-4359-bc18-cc308f3d9478",
+    "nome": "Perf Cliente I"
+   },
+   {
+    "barbeiroId": "fecf20ab-1f0a-4e64-b78a-f37fbf252010",
+    "nome": "Perf Cliente J",
+    "telefone": "8217550470"
+   },
+   {
+    "barbeiroId": "9086a517-5a29-462a-8e3e-1e2b8cf17984",
+    "nome": "Perf Cliente J",
+    "telefone": "8217550470"
+   },
+   {
+    "nome": "Perf Cliente K",
+    "telefone": "8217550471",
+    "barbeiroId": "4f0c8b25-c311-4a06-aefe-2ead18f4a29d"
+   },
+   {
+    "nome": "Perf Cliente K",
+    "telefone": "8217550471",
+    "barbeiroId": "9c1fc2f8-d1e3-4619-a7b6-2a76375570bc"
+   },
+   {
+    "barbeiroId": "0cd50c51-2c3c-4ca3-a693-a509bcc8cb3b",
+    "nome": "Perf Cliente L",
+    "telefone": "8217550472"
+   },
+   {
+    "barbeiroId": "82980212-98a7-42b3-8481-60feb8800c27",
+    "nome": "Perf Cliente L",
+    "telefone": "8217550472"
+   },
+   {
+    "barbeiroId": "11245104-29ca-4174-950e-b7213e727e87",
+    "nome": "Perf Cliente M",
+    "telefone": "8217550473"
+   },
+   {
+    "barbeiroId": "0ffed1cc-04ea-4a36-992c-ac51002d0563",
+    "nome": "Perf Cliente M",
+    "telefone": "8217550473"
+   },
+   {
+    "nome": "Perf Cliente N",
+    "telefone": "8217550474",
+    "barbeiroId": "ed923563-32c0-4f1c-9278-a929bf0c62cc"
+   },
+   {
+    "barbeiroId": "13834ca3-88f6-4143-b66c-812ed91b2b4d",
+    "nome": "Perf Cliente N",
+    "telefone": "8217550474"
+   },
+   {
+    "telefone": "8217550475",
+    "barbeiroId": "e4a9ccc8-2441-4b5a-b5e2-9d7b2379f35c",
+    "nome": "Perf Cliente O"
+   },
+   {
+    "barbeiroId": "b4d9eb2b-a7bd-4424-b0b1-3a16047fa67a",
+    "nome": "Perf Cliente O",
+    "telefone": "8217550475"
+   },
+   {
+    "barbeiroId": "ed5bb3ac-5b68-4353-97da-cb12e15f3571",
+    "nome": "Perf Cliente P",
+    "telefone": "8217550476"
+   },
+   {
+    "barbeiroId": "f5b48337-1e27-43b0-83c5-cc783f5a3b9c",
+    "nome": "Perf Cliente P",
+    "telefone": "8217550476"
+   },
+   {
+    "barbeiroId": "bb09178b-5b8e-404a-b2b6-294d1aebb1cf",
+    "nome": "Perf Cliente Q",
+    "telefone": "8217550477"
+   },
+   {
+    "barbeiroId": "68be3461-8bca-4cb5-9eb2-ffac53b81b00",
+    "nome": "Perf Cliente Q",
+    "telefone": "8217550477"
+   },
+   {
+    "barbeiroId": "72aebf2e-2a52-4959-a9df-e2e4985df9b2",
+    "nome": "Perf Cliente R",
+    "telefone": "8217550478"
+   },
+   {
+    "barbeiroId": "411402e8-fab0-48d1-b3dc-6b69c7c63365",
+    "nome": "Perf Cliente R",
+    "telefone": "8217550478"
+   },
+   {
+    "barbeiroId": "246fec53-6bd6-4bb7-983d-3909c21fbc83",
+    "nome": "Perf Cliente S",
+    "telefone": "8217550479"
+   },
+   {
+    "barbeiroId": "ac8445c3-2f27-45ff-a5ba-e18e80aec7ab",
+    "nome": "Perf Cliente S",
+    "telefone": "8217550479"
+   },
+   {
+    "barbeiroId": "b28ef404-fd59-4f97-bbe8-ff0d81c22e4d",
+    "nome": "Perf Cliente T",
+    "telefone": "8217550480"
+   },
+   {
+    "barbeiroId": "f2149dfb-af89-4bc7-b074-533e1ddba138",
+    "nome": "Perf Cliente T",
+    "telefone": "8217550480"
+   },
+   {
+    "telefone": "8217550481",
+    "barbeiroId": "8c872915-2efa-4a80-a2da-ea8ff81116f3",
+    "nome": "Perf Cliente U"
+   },
+   {
+    "nome": "Perf Cliente U",
+    "telefone": "8217550481",
+    "barbeiroId": "36fe9fc5-8848-4e39-a736-df07500ddc6b"
+   },
+   {
+    "barbeiroId": "c66167b2-2c3d-419d-8250-700fc19f591e",
+    "nome": "Perf Cliente V",
+    "telefone": "8217550482"
+   },
+   {
+    "barbeiroId": "5603cf1c-9f57-4959-999b-05a313e43e17",
+    "nome": "Perf Cliente V",
+    "telefone": "8217550482"
+   },
+   {
+    "telefone": "8217550483",
+    "barbeiroId": "6cea4cb1-d3c3-4646-b9f4-f6b7ea9c6f5d",
+    "nome": "Perf Cliente W"
+   },
+   {
+    "barbeiroId": "d7635513-bbd4-42bc-9485-592704862515",
+    "nome": "Perf Cliente W",
+    "telefone": "8217550483"
+   },
+   {
+    "barbeiroId": "1fb4cb3f-13bb-425a-b763-263e5d0f1604",
+    "nome": "Perf Cliente X",
+    "telefone": "8217550484"
+   },
+   {
+    "barbeiroId": "bfcc5dfc-7b65-4013-ab78-69f7cce2e42f",
+    "nome": "Perf Cliente X",
+    "telefone": "8217550484"
+   },
+   {
+    "barbeiroId": "5fb09f4f-54bf-4ffb-aeec-273afb95a58f",
+    "nome": "Perf Cliente Y",
+    "telefone": "8217550485"
+   },
+   {
+    "nome": "Perf Cliente Y",
+    "telefone": "8217550485",
+    "barbeiroId": "7898485a-2a6b-46a7-a2b0-9d5dc617b132"
+   },
+   {
+    "barbeiroId": "71c8216c-9bed-4678-b8b2-d992e5f5dbb9",
+    "nome": "Perf Cliente Z",
+    "telefone": "8217550486"
+   },
+   {
+    "barbeiroId": "cb366f16-e1e6-4ea1-a448-37a297490d29",
+    "nome": "Perf Cliente Z",
+    "telefone": "8217550486"
+   },
+   {
+    "barbeiroId": "c0274879-fc25-4a8d-865b-30e9e366f780",
+    "nome": "Perf Cliente AA",
+    "telefone": "8217550487"
+   },
+   {
+    "barbeiroId": "0266a70c-2c19-42f0-8348-69c1ae6dad91",
+    "nome": "Perf Cliente AA",
+    "telefone": "8217550487"
+   },
+   {
+    "barbeiroId": "d997a3be-9bac-4b1f-ad5e-572fa33312b6",
+    "nome": "Perf Cliente AB",
+    "telefone": "8217550488"
+   },
+   {
+    "barbeiroId": "61ca0f17-8394-4a40-a02c-1127993e617e",
+    "nome": "Perf Cliente AB",
+    "telefone": "8217550488"
+   },
+   {
+    "barbeiroId": "38ce5d64-e79c-440c-bbaf-81b9439eac34",
+    "nome": "Perf Cliente AC",
+    "telefone": "8217550489"
+   },
+   {
+    "nome": "Perf Cliente AC",
+    "telefone": "8217550489",
+    "barbeiroId": "818a88f2-5ba8-4878-b667-b1533b5f50b8"
+   },
+   {
+    "barbeiroId": "bb2cecb1-a6ef-4303-8400-651a78f5672c",
+    "nome": "Perf Cliente AD",
+    "telefone": "8217550490"
+   },
+   {
+    "barbeiroId": "d2eacc99-a959-4d61-8cf8-efbd0059f15e",
+    "nome": "Perf Cliente AD",
+    "telefone": "8217550490"
+   }
+  ],
+  "pagamento": null,
+  "servicoId": "00000000-0000-4000-8000-000000000001",
+  "token": "eyJzdWIiOiI1NDc5ZGI2Ni1jN2Q4LTQ0MWQtODJlMy1jZDI0ZmIzZGRlODMiLCJyb2xlIjoiQkFSQkVBUklBIiwiZXhwIjoxNzk1OTQwNzUwfQ.PbmVKOO85xgdX4cRyvEKWTxHlWeQo6YJDOAbkhQxTsc"
+ },
+ "perfil": {
+  "pensarS": 1,
+  "estagiosEstresse": null,
+  "duracaoEstagioS": null,
+  "teste": "escalabilidade",
+  "duracaoMedicaoS": 120,
+  "janelaS": 10,
+  "maxVus": 50
+ }
+}

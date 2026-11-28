@@ -1,0 +1,20 @@
+{
+  "teste": "falhas",
+  "arquitetura": "monolito",
+  "rotulo": "monolito",
+  "repeticao": 2,
+  "inicio": "2026-11-28T20:54:17.419Z",
+  "tempoAteProntoMs": 3917.3752999994904,
+  "containers": 2,
+  "k6InicioEpochMs": 1795899262140,
+  "medicaoInicioEpochMs": 1795899263786,
+  "eventos": {
+    "componente": "app",
+    "quedaEpochMs": 1795899323786,
+    "quedaConcluidaEpochMs": 1795899324484,
+    "religarEpochMs": 1795899374501,
+    "religadoEpochMs": 1795899375906
+  },
+  "k6Codigo": 99,
+  "fim": "2026-11-28T20:57:26.633Z"
+}
