@@ -23,21 +23,11 @@
 \maketitle
 
 \begin{abstract}
-  This meta-paper describes the style to be used in articles and short papers
-  for SBC conferences. For papers in English, you should add just an abstract
-  while for the papers in Portuguese, we also ask for an abstract in
-  Portuguese (``resumo''). In both cases, abstracts should not have more than
-  10 lines and must be in the first page of the paper.
+  Beginners usually learn the difference between monoliths and microservices only in theory. This paper compares them in practice: the same barbershop scheduling application was built twice, with the same requirements, HTTP interface and technologies, changing only how modules are deployed and communicate. Both versions passed the same acceptance tests and were measured with k6, with equal resources and without limits. With equal resources, the monolith reached almost five times the write throughput, mainly because CPU split into per-container quotas cannot be shared. Without limits the gap narrowed to the cost of network calls, while the microservices kept part of the system running when a service failed.
 \end{abstract}
-     
-\begin{resumo} 
-  Este meta-artigo descreve o estilo a ser usado na confecção de artigos e
-  resumos de artigos para publicação nos anais das conferências organizadas
-  pela SBC. É solicitada a escrita de resumo e abstract apenas para os artigos
-  escritos em português. Artigos em inglês deverão apresentar apenas abstract.
-  Nos dois casos, o autor deve tomar cuidado para que o resumo (e o abstract)
-  não ultrapassem 10 linhas cada, sendo que ambos devem estar na primeira
-  página do artigo.
+
+\begin{resumo}
+  Iniciantes costumam conhecer a diferença entre monolito e microsserviços apenas na teoria. Este artigo compara as duas arquiteturas na prática: a mesma aplicação de agendamento para uma barbearia foi construída duas vezes, com os mesmos requisitos, interface HTTP e tecnologias, mudando só a forma de implantar e comunicar os módulos. As versões passaram pelos mesmos testes de aceitação e foram medidas com o k6, com recursos iguais e sem limites. Com recursos iguais, o monolito teve quase cinco vezes a vazão de escrita, sobretudo porque a CPU dividida em cotas por contêiner não pode ser compartilhada. Sem limites, restou o custo das chamadas pela rede, e os microsserviços mantiveram parte do sistema no ar quando um serviço falhou.
 \end{resumo}
 
 
@@ -105,34 +95,7 @@ No monolito, a aplicação roda em um único processo, ao lado de um único banc
 
 Nos microsserviços, cada módulo virou um processo com imagem Docker própria. Um servidor Nginx faz o papel de \textit{API Gateway}: é a única porta de entrada e repassa cada requisição ao serviço responsável, conforme o caminho da URL. Os serviços se comunicam por HTTP, com mensagens em JSON, e cada chamada tem prazo de dois segundos; se a resposta não chegar a tempo, o serviço que chamou devolve o erro 503 (serviço indisponível). Um único contêiner do PostgreSQL hospeda cinco bancos, um para cada serviço que guarda dados, e cada serviço se conecta com um usuário sem acesso aos bancos dos outros.
 
-O que torna a comparação possível é que o código das duas versões é praticamente o mesmo. Regras de negócio, consultas ao banco e rotas são idênticas, arquivo por arquivo. Muda apenas o \texttt{dependencias.js} de cada módulo, que define como ele conversa com os demais: no monolito, chamando funções na memória; nos microsserviços, fazendo uma requisição HTTP (Figura~\ref{fig:dependencias}). Um teste de paridade compara as duas pastas e falha se algum arquivo compartilhado divergir.
-
-\begin{figure}[ht]
-\centering
-\begin{minipage}{.46\textwidth}
-\footnotesize
-\textbf{Monolito}
-\begin{verbatim}
-export const catalogo = {
-  getService: (id) =>
-    catalogoModulo.getService(id)
-};
-\end{verbatim}
-\end{minipage}\hfill
-\begin{minipage}{.5\textwidth}
-\footnotesize
-\textbf{Microsserviços}
-\begin{verbatim}
-export const catalogo = {
-  getService: (id) =>
-    chamar("catalogo", "GET",
-      `/internal/servicos/${id}`)
-};
-\end{verbatim}
-\end{minipage}
-\caption{Trecho simplificado do arquivo \texttt{dependencias.js} do módulo de agendamento nas duas versões. O restante do código do módulo é idêntico.}
-\label{fig:dependencias}
-\end{figure}
+O que torna a comparação possível é que o código das duas versões é praticamente o mesmo. Regras de negócio, consultas ao banco e rotas são idênticas, arquivo por arquivo. Muda apenas o \texttt{dependencias.js} de cada módulo, que define como ele conversa com os demais: no monolito, chamando funções na memória; nos microsserviços, fazendo uma requisição HTTP. Assim, onde o monolito executa \texttt{catalogo.getService(id)}, os microsserviços enviam um \texttt{GET} para \texttt{/internal/servicos/\{id\}} no serviço de catálogo. Um teste de paridade compara as duas pastas e falha se algum arquivo compartilhado divergir.
 
 As diferenças que restam são as que definem cada arquitetura (Tabela~\ref{tab:diferencas}). No monolito, chaves estrangeiras impedem que um agendamento aponte para um barbeiro inexistente; nos microsserviços, com os dados em bancos separados, essa verificação passa a ser uma chamada HTTP. Pelo mesmo motivo, o cadastro de um cliente, que grava dados nos serviços de clientes e de autenticação, não cabe em uma única transação: se a segunda gravação falhar, o código desfaz a primeira.
 
@@ -196,13 +159,13 @@ Na condição principal, as arquiteturas receberam o mesmo orçamento: 2 núcleo
 
 \subsection{Resultados dos testes funcionais}
 
-Sem limites de recursos, as três configurações passaram em todos os testes de aceitação, e também passaram os testes unitários, o de paridade e os quatro de resiliência. Com o catálogo desligado, a criação de agendamentos respondeu com erro 503 em menos de três segundos, o cadastro de clientes seguiu funcionando e o sistema se normalizou assim que o serviço voltou. No monolito esse tipo de falha parcial não existe: como tudo roda no mesmo processo, ou a aplicação está no ar, ou não está.
+Sem limites de recursos, as três configurações passaram em todos os testes de aceitação, e também passaram os testes unitários, o de paridade e os quatro de resiliência. Com o catálogo desligado, a criação de agendamentos respondeu com erro 503 em menos de três segundos, o cadastro de clientes seguiu funcionando e o sistema se normalizou assim que o serviço voltou. No monolito essa falha parcial não existe: ou a aplicação está no ar, ou não está.
 
 Com os limites da condição principal, porém, os microsserviços falharam no teste de concorrência nas três vezes em que ele foi executado. A regra estava correta. O problema surgiu na preparação, quando os 20 clientes são cadastrados ao mesmo tempo e o serviço de autenticação, com apenas 0,10 núcleo de CPU, não conseguiu calcular os \textit{hashes} das senhas dentro do prazo de dois segundos, devolvendo 503 para parte dos cadastros. O monolito, com um núcleo inteiro para todas as tarefas, passou sem dificuldade. O mesmo efeito obrigou a refazer uma repetição do cenário misto e a ampliar o tempo limite de preparação da rampa, ajustes que não alteram a fase de medição.
 
 \subsection{Desempenho}
 
-A Tabela~\ref{tab:resultados} reúne os principais resultados. Com o mesmo orçamento de recursos, o monolito foi superior em todos os cenários com carga. Na escrita, processou 839 requisições por segundo, quase cinco vezes as 179 dos microsserviços, e o p95 da criação de agendamentos ficou em 35 ms, contra 94 ms. Na rampa, sustentou cerca de 700 requisições por segundo com p95 em torno de meio segundo, enquanto os microsserviços chegaram a 186 requisições por segundo com p95 de 2,2 s. Todas as configurações atenderam ao requisito de p95 abaixo de 3 s, mas os microsserviços ficaram perto do limite.
+A Tabela~\ref{tab:resultados} reúne os principais resultados. Com o mesmo orçamento de recursos, o monolito foi superior em todos os cenários com carga. Na escrita, processou 839 requisições por segundo, quase cinco vezes as 179 dos microsserviços, e o p95 da criação de agendamentos ficou em 35 ms, contra 94 ms. Na rampa, foram cerca de 700 contra 186 requisições por segundo, com p95 em torno de meio segundo contra 2,2 s. Todas as configurações atenderam ao requisito de p95 abaixo de 3 s, mas os microsserviços ficaram perto do limite.
 
 \begin{table*}[ht]
     \centering
@@ -239,13 +202,13 @@ O custo da versão distribuída aparece também fora das requisições. Ela roda
 
 \subsection{Limitações}
 
-Todos os contêineres rodaram em uma única máquina, então a comunicação entre os serviços nunca saiu do computador; com os serviços em máquinas diferentes, cada chamada pela rede custaria mais. O gerador de carga dividiu a máquina com a aplicação, e outros contêineres, sem relação com o experimento, seguiam em execução. A divisão das cotas foi uma escolha do grupo, e outra divisão produziria números diferentes na condição principal. A aplicação é pequena, e o monolito modular leva vantagem diante de um monolito típico. Por fim, a escalabilidade independente de serviços, uma das vantagens mais citadas dos microsserviços, não foi avaliada, e a suíte de aceitação cobre menos da metade dos casos de teste previstos.
+Todos os contêineres rodaram em uma única máquina, então a comunicação entre os serviços nunca saiu do computador; com os serviços em máquinas diferentes, cada chamada pela rede custaria mais. O gerador de carga e outros contêineres, sem relação com o experimento, dividiram a máquina com a aplicação. Outra divisão das cotas produziria números diferentes na condição principal. A aplicação é pequena, e o monolito modular leva vantagem diante de um monolito típico. Por fim, a escalabilidade independente de serviços, uma das vantagens mais citadas dos microsserviços, não foi avaliada, e a suíte de aceitação cobre menos da metade dos casos de teste previstos.
 
 \subsection{Considerações finais}
 
-Para uma aplicação do porte da barbearia, o monolito se mostrou a opção mais vantajosa: foi mais rápido em todos os cenários com carga, consumiu menos memória, ficou pronto em menos tempo e deu menos trabalho para ser construído e posto em funcionamento. Os microsserviços não perderam apenas por causa da rede. Com recursos limitados, boa parte da perda veio de repartir a mesma CPU entre vários processos, um custo que aparece antes mesmo de qualquer requisição atravessar a rede. Em troca, eles entregaram o que prometem: quando um serviço caiu, o resto do sistema continuou atendendo.
+Para uma aplicação do porte da barbearia, o monolito se mostrou a opção mais vantajosa: foi mais rápido em todos os cenários com carga, consumiu menos memória, ficou pronto em menos tempo e deu menos trabalho para ser construído e posto em funcionamento. Com recursos limitados, a maior perda dos microsserviços veio de repartir a mesma CPU entre vários processos, e não da rede. Em troca, eles entregaram o que prometem: quando um serviço caiu, o resto do sistema continuou atendendo.
 
-Esses resultados estão de acordo com a recomendação de começar por um monolito e só dividi-lo quando o crescimento do sistema e da equipe justificar \cite{fowler:2015}. O experimento sugere ainda um caminho para quem está começando. Como os módulos do monolito tinham fronteiras bem definidas, transformá-los em microsserviços exigiu trocar apenas a forma como eles se comunicam, sem reescrever as regras de negócio. Organizar bem o monolito desde o início não impede uma migração futura e pode torná-la muito mais simples.
+Esses resultados estão de acordo com a recomendação de começar por um monolito e só dividi-lo quando o crescimento do sistema e da equipe justificar \cite{fowler:2015}. Para quem está começando, o experimento sugere ainda um caminho: como os módulos do monolito tinham fronteiras bem definidas, transformá-los em microsserviços exigiu trocar apenas a forma como eles se comunicam, sem reescrever as regras de negócio. Um monolito bem organizado desde o início não impede uma migração futura e pode torná-la bem mais simples.
 
 \bibliographystyle{sbc}
 \bibliography{sbc-template}
