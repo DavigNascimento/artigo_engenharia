@@ -1,0 +1,15 @@
+{
+  "teste": "escalabilidade",
+  "arquitetura": "monolito",
+  "rotulo": "monolito-x3",
+  "repeticao": 5,
+  "inicio": "2026-11-29T22:05:10.568Z",
+  "tempoAteProntoMs": 4908.359751000069,
+  "replicas": 3,
+  "servicoEscalado": "app",
+  "cpuPorReplica": 0.85,
+  "containers": 5,
+  "k6InicioEpochMs": 1795989923644,
+  "k6Codigo": 0,
+  "fim": "2026-11-29T22:07:47.063Z"
+}

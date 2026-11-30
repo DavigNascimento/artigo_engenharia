@@ -1,0 +1,34 @@
+{
+  "inicio": "2026-11-29T22:52:59.660Z",
+  "testes": [
+    "escalabilidade"
+  ],
+  "repeticoes": 1,
+  "replicas": [
+    2
+  ],
+  "data": "2026-12-01",
+  "commit": "8c19fa5c0fc4fef84a7e0879485875046152080c",
+  "alteracoesNaoCommitadas": true,
+  "docker": "29.10.1",
+  "vm": {
+    "cpus": 12,
+    "memoriaBytes": 16535511040,
+    "so": "Arch Linux"
+  },
+  "k6": "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e",
+  "node": "v26.13.1",
+  "host": {
+    "plataforma": "Linux 7.3.6-zen1-1-zen",
+    "cpu": "AMD Ryzen 5 5500",
+    "nucleos": 12,
+    "memoria": 16535511040
+  },
+  "limites": "docker-compose.limites.yml (padrões): banco 1 CPU/1 GiB; camada de aplicação 1 CPU/1 GiB",
+  "perfis": {
+    "escalabilidade": "50 VUs sem espera, 2 min (aquecimento 15 s descartado), réplicas 1/2/3 (monolito+gateway: app 0,85 CPU por réplica; microsserviços: agendamento 0,35 CPU por réplica)",
+    "falhas": "20 VUs, 180 s; componente parado em ~60 s e religado ~50 s depois (monolito: app; microsserviços: pagamentos)",
+    "inicializacao": "build sem cache; up -d até /health 200; reimplantação de alteração no módulo agendamento"
+  },
+  "fim": "2026-11-29T22:58:32.765Z"
+}

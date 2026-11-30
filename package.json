@@ -8,6 +8,7 @@
     "test:aceitacao": "node --test testes/aceitacao/api.test.js",
     "test:resiliencia": "node --test testes/microsservicos/resiliencia.test.js",
     "benchmark": "node testes/benchmark/executar.mjs",
-    "benchmark:resumo": "node testes/benchmark/resumir.mjs"
+    "benchmark:resumo": "node testes/benchmark/resumir.mjs",
+    "desempenho": "node testes/desempenho/executar.mjs"
   }
 }

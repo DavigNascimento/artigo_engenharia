@@ -1,0 +1,8 @@
+{
+  "arquitetura": "microsservicos",
+  "cenario": "ramp",
+  "repeticao": 1,
+  "tempoAteProntoMs": 14963.270545000001,
+  "aquecimentoCodigo": 0,
+  "k6Codigo": 0
+}

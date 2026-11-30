@@ -1,0 +1,461 @@
+{
+  "setup_data": {
+    "token": "<token removido>",
+    "date": "2026-12-01",
+    "fixtures": [
+      {
+        "barberId": "acf3b572-47b5-4ef0-82f6-02fedee309ef",
+        "clientName": "Benchmark Cliente A",
+        "phone": "8234488497"
+      },
+      {
+        "barberId": "3a8a91ad-9100-4760-a3ec-dff4e95fb270",
+        "clientName": "Benchmark Cliente B",
+        "phone": "8234488498"
+      },
+      {
+        "barberId": "3eb01f6a-c613-405d-96cb-ce70baca6fb2",
+        "clientName": "Benchmark Cliente C",
+        "phone": "8234488499"
+      },
+      {
+        "barberId": "3af2fd92-07aa-43a6-a5c2-8dbb62492567",
+        "clientName": "Benchmark Cliente D",
+        "phone": "8234488500"
+      },
+      {
+        "barberId": "f405d64f-fba2-4436-88c6-7442c68d365e",
+        "clientName": "Benchmark Cliente E",
+        "phone": "8234488501"
+      },
+      {
+        "clientName": "Benchmark Cliente F",
+        "phone": "8234488502",
+        "barberId": "b3f4e124-1291-4351-b551-942aca1b4e4c"
+      },
+      {
+        "barberId": "a21b1b19-5e5f-420d-9310-ee32ba969e93",
+        "clientName": "Benchmark Cliente G",
+        "phone": "8234488503"
+      },
+      {
+        "clientName": "Benchmark Cliente H",
+        "phone": "8234488504",
+        "barberId": "2d381c26-b925-4fd7-9c67-a2dde244c1f6"
+      },
+      {
+        "barberId": "7f32bc91-e435-4ff5-b741-c5a50b041a16",
+        "clientName": "Benchmark Cliente I",
+        "phone": "8234488505"
+      },
+      {
+        "barberId": "1167b750-45c0-45e2-84e7-545038460fca",
+        "clientName": "Benchmark Cliente J",
+        "phone": "8234488506"
+      }
+    ],
+    "serviceId": "00000000-0000-4000-8000-000000000001"
+  },
+  "root_group": {
+    "groups": [
+      {
+        "groups": [],
+        "checks": [
+          {
+            "name": "login status 200",
+            "path": "::setup::login status 200",
+            "id": "17a4a3f3d5dbad586fefc48e40f4a9ab",
+            "passes": 1,
+            "fails": 0
+          },
+          {
+            "name": "servicos status 200",
+            "path": "::setup::servicos status 200",
+            "id": "e8326f61ccd5b9b933a1c3236ffef6d2",
+            "passes": 1,
+            "fails": 0
+          },
+          {
+            "id": "fe0b1e0cfeb6470e14d5c0f5692b771b",
+            "passes": 10,
+            "fails": 0,
+            "name": "barbeiro status 201",
+            "path": "::setup::barbeiro status 201"
+          },
+          {
+            "name": "cliente status 201",
+            "path": "::setup::cliente status 201",
+            "id": "a8bbe1b9868056689837cb79f3ade208",
+            "passes": 20,
+            "fails": 0
+          },
+          {
+            "name": "massa status 201",
+            "path": "::setup::massa status 201",
+            "id": "8370077e3e2e3617cc6f77ed4fda5e6e",
+            "passes": 20,
+            "fails": 0
+          }
+        ],
+        "name": "setup",
+        "path": "::setup",
+        "id": "5c0f8025f7e0b6654089e5b00e950f1a"
+      }
+    ],
+    "checks": [
+      {
+        "id": "826441527846d79863467363005ec094",
+        "passes": 4000,
+        "fails": 0,
+        "name": "agendamentos status 200",
+        "path": "::agendamentos status 200"
+      },
+      {
+        "fails": 0,
+        "name": "disponibilidade status 200",
+        "path": "::disponibilidade status 200",
+        "id": "a7a4e42416c1c5dfcfea2473f89430bf",
+        "passes": 4000
+      },
+      {
+        "name": "post_agendamentos status 201",
+        "path": "::post_agendamentos status 201",
+        "id": "ee5bcec89fc97f6b0ab63758ffc9ba44",
+        "passes": 990,
+        "fails": 0
+      },
+      {
+        "fails": 0,
+        "name": "post_cancelar status 200",
+        "path": "::post_cancelar status 200",
+        "id": "3567291cf281742904cfa1220f74f572",
+        "passes": 990
+      }
+    ],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "p(90)",
+      "p(95)",
+      "p(99)",
+      "max"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 30839.841712
+  },
+  "metrics": {
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 10032
+      }
+    },
+    "http_req_blocked": {
+      "contains": "time",
+      "values": {
+        "med": 0.00243,
+        "p(90)": 0.00356,
+        "p(95)": 0.00425,
+        "p(99)": 0.007,
+        "max": 0.370741,
+        "avg": 0.0028508276515151615,
+        "min": 0.00123
+      },
+      "type": "trend"
+    },
+    "http_req_tls_handshaking": {
+      "contains": "time",
+      "values": {
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0
+      },
+      "type": "trend"
+    },
+    "http_reqs{fase:medicao}": {
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 9980,
+        "rate": 323.60736780684294
+      }
+    },
+    "iteration_duration": {
+      "contains": "time",
+      "values": {
+        "avg": 60.240931513226535,
+        "min": 8.069991,
+        "med": 67.3076915,
+        "p(90)": 85.9020451,
+        "p(95)": 88.628845,
+        "p(99)": 93.33705468999999,
+        "max": 97.273778
+      },
+      "type": "trend"
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "min": 10,
+        "max": 10,
+        "value": 10
+      }
+    },
+    "http_req_duration{endpoint:post_agendamentos}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 4.181176,
+        "med": 8.994198,
+        "p(90)": 11.3892571,
+        "p(95)": 12.203790999999999,
+        "p(99)": 14.479537600000006,
+        "max": 26.541128,
+        "avg": 8.957676310101021
+      },
+      "thresholds": {
+        "p(95)<3000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.4386831283891531,
+        "min": 0.0129,
+        "med": 0.033245,
+        "p(90)": 1.17071,
+        "p(95)": 1.3079264999999995,
+        "p(99)": 1.627533710000001,
+        "max": 24.053324
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 3500645,
+        "rate": 113510.47235232321
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 0.545931,
+        "avg": 0.010250881479266326,
+        "min": 0.00429,
+        "med": 0.00907,
+        "p(90)": 0.01421,
+        "p(95)": 0.01772449999999999,
+        "p(99)": 0.026843800000000008
+      }
+    },
+    "http_req_failed{fase:medicao}": {
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 9980
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 0,
+        "rate": 1,
+        "passes": 10032
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0.748851,
+        "med": 23.035213,
+        "p(90)": 63.383112999999994,
+        "p(95)": 70.64070899999997,
+        "p(99)": 80.56403760000003,
+        "max": 90.99441,
+        "avg": 29.942674398125977
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 0.167351,
+        "avg": 0.00014312709330143537,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 10,
+        "min": 10,
+        "max": 10
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 10032,
+        "rate": 325.293498380586
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "contains": "time",
+      "values": {
+        "p(90)": 63.383112999999994,
+        "p(95)": 70.64070899999997,
+        "p(99)": 80.56403760000003,
+        "max": 90.99441,
+        "avg": 29.942674398125977,
+        "min": 0.748851,
+        "med": 23.035213
+      },
+      "type": "trend"
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 69.42292605,
+        "p(99)": 79.25613550000004,
+        "max": 89.594348,
+        "avg": 29.493740388257663,
+        "min": 0.693581,
+        "med": 22.9076575,
+        "p(90)": 62.327991999999995
+      }
+    },
+    "http_req_duration{endpoint:post_cancelar}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 4.347993730303029,
+        "min": 2.617914,
+        "med": 4.310046,
+        "p(90)": 5.218693,
+        "p(95)": 5.790836499999998,
+        "p(99)": 7.0290664000000005,
+        "max": 17.295525
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{fase:medicao}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 80.58397828999999,
+        "max": 90.99441,
+        "avg": 30.02203529328655,
+        "min": 1.789542,
+        "med": 23.0581785,
+        "p(90)": 63.40718600000002,
+        "p(95)": 70.68765704999997
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 4990,
+        "rate": 161.80368390342147
+      }
+    },
+    "http_req_duration{endpoint:get_agendamentos}": {
+      "contains": "time",
+      "values": {
+        "max": 90.99441,
+        "avg": 53.95588791450001,
+        "min": 9.357543,
+        "med": 53.281681500000005,
+        "p(90)": 72.54227289999999,
+        "p(95)": 77.07101854999999,
+        "p(99)": 83.9470446
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "data_received": {
+      "values": {
+        "count": 2730148500,
+        "rate": 88526670.3213227
+      },
+      "type": "counter",
+      "contains": "data"
+    },
+    "http_req_duration{endpoint:get_disponibilidade}": {
+      "contains": "time",
+      "values": {
+        "avg": 17.655936807249972,
+        "min": 1.789542,
+        "med": 16.608719,
+        "p(90)": 29.987812999999996,
+        "p(95)": 33.823432049999994,
+        "p(99)": 50.123639289999986,
+        "max": 66.337084
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    }
+  }
+}

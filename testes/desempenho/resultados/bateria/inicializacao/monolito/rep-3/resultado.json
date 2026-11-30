@@ -1,0 +1,24 @@
+{
+  "teste": "inicializacao",
+  "arquitetura": "monolito",
+  "repeticao": 3,
+  "buildCompletoSemCacheS": 4.114600885999389,
+  "subidaCompletaS": 3.224490778000094,
+  "containers": 2,
+  "buildAlteracaoS": 0.7882418870003894,
+  "trocaContainerS": 0.7677274299999699,
+  "reimplantacaoTotalS": 1.5559753670003265,
+  "servicoReimplantado": "app",
+  "disponibilidadeDuranteDeploy": {
+    "listar_servicos": {
+      "amostras": 65,
+      "falhas": 5,
+      "indisponivelMs": 507
+    },
+    "listar_agendamentos": {
+      "amostras": 65,
+      "falhas": 5,
+      "indisponivelMs": 507
+    }
+  }
+}

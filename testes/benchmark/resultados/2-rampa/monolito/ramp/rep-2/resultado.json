@@ -1,0 +1,8 @@
+{
+  "arquitetura": "monolito",
+  "cenario": "ramp",
+  "repeticao": 2,
+  "tempoAteProntoMs": 3183.5319160000654,
+  "aquecimentoCodigo": 0,
+  "k6Codigo": 0
+}

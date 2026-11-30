@@ -1,0 +1,9 @@
+{
+  "arquitetura": "microsservicos",
+  "cenario": "mixed",
+  "repeticao": 4,
+  "tempoAteProntoMs": 14403.951347999999,
+  "aquecimentoCodigo": 0,
+  "k6Codigo": 0,
+  "refeita": "rodada isolada apos falha no setup da rep-4 original (k6 codigo 107)"
+}

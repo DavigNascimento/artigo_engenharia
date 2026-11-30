@@ -1,0 +1,9 @@
+# Override usado só pelos testes de desempenho (testes/desempenho/executar.mjs).
+# O healthcheck original abre um processo "node -e fetch(...)" a cada verificação (~0,3 s de
+# CPU). Com as cotas pequenas dos microsserviços (0,05 CPU) a checagem estoura o timeout de 3 s
+# e o container nunca fica saudável. O wget do BusyBox (já presente na imagem node:alpine) faz
+# a mesma requisição a /health com custo desprezível. Aplicado igualmente às duas arquiteturas.
+services:
+  app:
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]

@@ -1,0 +1,8 @@
+{
+  "arquitetura": "microsservicos",
+  "cenario": "mixed",
+  "repeticao": 1,
+  "tempoAteProntoMs": 6369.019797999994,
+  "aquecimentoCodigo": 0,
+  "k6Codigo": 0
+}

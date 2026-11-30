@@ -1,0 +1,24 @@
+{
+  "teste": "inicializacao",
+  "arquitetura": "microsservicos",
+  "repeticao": 2,
+  "buildCompletoSemCacheS": 5.701407579999417,
+  "subidaCompletaS": 9.803506778000854,
+  "containers": 8,
+  "buildAlteracaoS": 0.626723489000462,
+  "trocaContainerS": 0.8816982180001214,
+  "reimplantacaoTotalS": 1.5084292770000174,
+  "servicoReimplantado": "agendamento",
+  "disponibilidadeDuranteDeploy": {
+    "listar_servicos": {
+      "amostras": 54,
+      "falhas": 0,
+      "indisponivelMs": 0
+    },
+    "listar_agendamentos": {
+      "amostras": 54,
+      "falhas": 0,
+      "indisponivelMs": 0
+    }
+  }
+}

@@ -47,6 +47,7 @@ npm run test:aceitacao     # mesma suíte para as duas arquiteturas
 npm run test:paridade      # garante que só a arquitetura difere entre as implementações
 npm run test:resiliencia   # só microsserviços
 npm run benchmark          # protocolo completo; ver testes/benchmark/README.md
+npm run desempenho         # escalabilidade, falhas e deploy; ver testes/desempenho/README.md
 ```
 
 ## Estrutura do artigo

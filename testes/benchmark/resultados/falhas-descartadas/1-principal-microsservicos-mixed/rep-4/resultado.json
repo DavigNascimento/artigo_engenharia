@@ -1,0 +1,9 @@
+{
+  "arquitetura": "microsservicos",
+  "cenario": "mixed",
+  "repeticao": 4,
+  "tempoAteProntoMs": 15529.729779999936,
+  "aquecimentoCodigo": 0,
+  "k6Codigo": 107,
+  "erro": "time=\"2026-11-27T14:58:33Z\" level=error msg=\"Error: Falha ao preparar clientes.\\n\\tat createClient (file:///scripts/k6.js:97:47(34))\\n\\tat setup (file:///scripts/k6.js:127:17(194))\\n\" hint=\"script exception\" source=stacktrace\n"
+}
