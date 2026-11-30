@@ -48,7 +48,7 @@ python testes/desempenho/consolidar.py testes/desempenho/resultados/<data-hora>
 
 Variáveis úteis: `TESTES` (lista separada por vírgula), `REPETICOES` (5), `REPLICAS` (1,2,3),
 `DURACAO`, `VUS`, `AQUECIMENTO`, `SAIDA`, `PORTA` (8080). Uma bateria completa leva cerca de
-2 h 30. O teste de inicialização cria um arquivo temporário em `src/agendamento/` de cada
+2 h. O teste de inicialização cria um arquivo temporário em `src/agendamento/` de cada
 arquitetura e o remove no fim. Se a execução for interrompida, apague
 `*/src/agendamento/_marcador_deploy.js` e reconstrua as imagens.
 

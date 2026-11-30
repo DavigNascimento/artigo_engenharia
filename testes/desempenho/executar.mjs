@@ -393,7 +393,8 @@ async function main() {
   const meta = {
     inicio: new Date().toISOString(), testes, repeticoes, replicas, data,
     commit: await versao("git", ["-C", raiz, "rev-parse", "HEAD"]),
-    alteracoesNaoCommitadas: (await versao("git", ["-C", raiz, "status", "--porcelain", "--", "monolito", "microsservicos", "testes/desempenho"])) !== "",
+    alteracoesNaoCommitadas: (await versao("git", ["-C", raiz, "status", "--porcelain", "--", "monolito", "microsservicos", "testes/desempenho",
+      ":!testes/desempenho/resultados"])) !== "",
     docker: info.ServerVersion, vm: { cpus: info.NCPU, memoriaBytes: info.MemTotal, so: info.OperatingSystem },
     k6: k6Imagem, node: process.version,
     host: { plataforma: `${os.type()} ${os.release()}`, cpu: os.cpus()[0]?.model, nucleos: os.cpus().length, memoria: os.totalmem() },
