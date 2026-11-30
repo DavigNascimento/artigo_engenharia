@@ -23,11 +23,11 @@
 \maketitle
 
 \begin{abstract}
-  Beginners usually learn the difference between monoliths and microservices only in theory. This paper compares them in practice: the same barbershop scheduling application was built twice, with the same requirements, HTTP interface and technologies, changing only how modules are deployed and communicate. Both versions passed the same acceptance tests and were measured with k6, with equal resources and without limits. With equal resources, the monolith reached almost five times the write throughput, mainly because CPU split into per-container quotas cannot be shared. Without limits the gap narrowed to the cost of network calls, while the microservices kept part of the system running when a service failed.
+  Beginners usually learn the difference between monoliths and microservices only in theory. This paper compares them in practice: the same barbershop scheduling application was built twice, with the same requirements, HTTP interface and technologies, changing only how modules are deployed and communicate. Both passed the same acceptance tests and were measured with k6, with equal resources and without limits. With equal resources, the monolith reached almost five times the write throughput, mainly because CPU split into per-container quotas cannot be shared. Without limits the gap narrowed to the cost of network calls. In return, the microservices isolated failures, deployed changes without downtime and scaled only the overloaded service.
 \end{abstract}
 
 \begin{resumo}
-  Iniciantes costumam conhecer a diferença entre monolito e microsserviços apenas na teoria. Este artigo compara as duas arquiteturas na prática: a mesma aplicação de agendamento para uma barbearia foi construída duas vezes, com os mesmos requisitos, interface HTTP e tecnologias, mudando só a forma de implantar e comunicar os módulos. As versões passaram pelos mesmos testes de aceitação e foram medidas com o k6, com recursos iguais e sem limites. Com recursos iguais, o monolito teve quase cinco vezes a vazão de escrita, sobretudo porque a CPU dividida em cotas por contêiner não pode ser compartilhada. Sem limites, restou o custo das chamadas pela rede, e os microsserviços mantiveram parte do sistema no ar quando um serviço falhou.
+  Iniciantes costumam conhecer a diferença entre monolito e microsserviços só na teoria. Este artigo as compara na prática: a mesma aplicação de agendamento para uma barbearia foi construída duas vezes, com os mesmos requisitos, interface HTTP e tecnologias, mudando só a forma de implantar e comunicar os módulos. Ambas passaram nos mesmos testes de aceitação e foram medidas com o k6, com recursos iguais e sem limites. Com recursos iguais, o monolito teve quase cinco vezes a vazão de escrita, porque a CPU repartida em cotas por contêiner não se compartilha. Sem limites, restou o custo das chamadas pela rede. Já os microsserviços isolaram falhas, implantaram alterações sem interrupção e escalaram só o serviço sobrecarregado.
 \end{resumo}
 
 
@@ -48,7 +48,7 @@ Entre as diversas formas de organizar um sistema, duas abordagens se destacam at
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=.4\textwidth]{figuras/monolito.png}
+\includegraphics[width=.36\textwidth]{figuras/monolito.png}
 \caption{Arquitetura monolítica: os módulos da aplicação são executados em um único processo e compartilham o mesmo banco de dados.}
 \label{fig:monolito}
 \end{figure}
@@ -58,7 +58,7 @@ Na arquitetura de microsserviços, ilustrada na Figura~\ref{fig:microsservicos},
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=.55\textwidth]{figuras/microsservicos.png}
+\includegraphics[width=.48\textwidth]{figuras/microsservicos.png}
 \caption{Arquitetura de microsserviços: cada serviço é executado em um processo próprio, possui o seu banco de dados e se comunica com os demais pela rede.}
 \label{fig:microsservicos}
 \end{figure}
@@ -119,53 +119,35 @@ As diferenças que restam são as que definem cada arquitetura (Tabela~\ref{tab:
 
 \subsection{Testes funcionais}
 
-Os testes usam o executor nativo do Node.js, e cada um traz no nome o requisito que verifica. Os testes unitários cobrem as regras de negócio sem banco e sem rede, como a validação de nome e telefone, a janela de 1 a 30 dias, os horários permitidos e o cálculo do lucro. O teste de paridade, já citado, confirma que o código compartilhado e a interface não divergiram.
+Os testes usam o executor nativo do Node.js, e cada um traz no nome o requisito que verifica. Os unitários cobrem as regras de negócio sem banco e sem rede, como a janela de 1 a 30 dias e o cálculo do lucro, e o de paridade confirma que o código compartilhado e a interface não divergiram.
 
-O grupo mais importante para a comparação é a suíte de aceitação, que trata a aplicação como uma caixa-preta: com o ambiente no ar, faz requisições HTTP reais, como faria um cliente, e confere as respostas. Existe uma única cópia dessa suíte, executada sem alterações contra todas as configurações. Ela cobre 20 dos 50 casos de teste da especificação, entre eles cadastro, login, permissões, regras de agendamento, busca por nome e um teste de concorrência em que 20 clientes tentam reservar o mesmo horário ao mesmo tempo e só um pode conseguir. A suíte foi executada com e sem os limites de recursos usados nas medições de desempenho.
+A suíte de aceitação, a mais importante para a comparação, trata a aplicação como uma caixa-preta: faz requisições HTTP reais, como faria um cliente, e confere as respostas. Uma única cópia dela foi executada sem alterações contra todas as configurações, com e sem os limites de recursos das medições de desempenho. Ela cobre 20 dos 50 casos de teste da especificação, entre eles cadastro, login, permissões, regras de agendamento, busca por nome e um teste de concorrência em que 20 clientes tentam reservar o mesmo horário ao mesmo tempo e só um pode conseguir.
 
-Os microsserviços passaram ainda por testes de resiliência, que param ou congelam serviços durante a execução. Com o catálogo fora do ar, criar um agendamento deve falhar rapidamente com o erro 503, enquanto o cadastro de clientes continua funcionando; com a autenticação parada, quem já fez login segue usando o sistema; e, quando o serviço volta, tudo deve se normalizar sem reiniciar os demais.
+Os microsserviços passaram ainda por quatro testes de resiliência, que param ou congelam serviços durante a execução e verificam se o restante continua atendendo e se tudo se normaliza quando o serviço volta.
 
 \subsection{Medição de desempenho}
 
-As medições usaram o k6, uma ferramenta que simula vários usuários fazendo requisições ao mesmo tempo. Além do monolito e dos microsserviços, foi medida uma terceira configuração, o monolito com o mesmo gateway Nginx à frente. Ela serve de controle: como nos microsserviços toda requisição passa primeiro pelo gateway, parte da diferença poderia vir apenas desse salto a mais, e não da divisão em serviços.
+As medições usaram o k6, uma ferramenta que simula vários usuários fazendo requisições ao mesmo tempo. Além das duas versões, foi medido, como controle, o monolito com o mesmo gateway Nginx à frente: como nos microsserviços toda requisição passa primeiro pelo gateway, parte da diferença poderia vir só desse salto a mais.
 
 Foram usados quatro cenários de carga. Na leitura, os usuários consultam a lista de agendamentos e os horários livres de um barbeiro a 40 requisições por segundo. Na escrita, cinco usuários criam e cancelam agendamentos sem pausa, o que revela a vazão máxima de cada versão. O misto junta 80\% de leituras e 20\% de escritas, com dez usuários. Na rampa, a taxa de novos agendamentos sobe de 10 para 1.000 por segundo em um minuto, até ultrapassar a capacidade de cada versão.
 
-Cada medição seguiu o mesmo roteiro, automatizado por um \textit{script}: o ambiente era recriado do zero, media-se o tempo até a aplicação responder à verificação de saúde, inseria-se uma massa inicial idêntica, rodava-se um aquecimento descartado e só então começava a medição. Cada combinação foi repetida cinco vezes, invertendo a ordem das configurações a cada repetição, e os resultados são apresentados como média com intervalo de confiança de 95\% (t de Student). Foram registrados a vazão, a taxa de falhas, a latência nos percentis 50, 95 e 99, o uso de CPU e memória, o tempo até a aplicação ficar pronta e o tempo de construção das imagens. O percentil 95 (p95), tempo dentro do qual 95\% das requisições foram respondidas, é também a métrica do requisito de desempenho da aplicação, que exige p95 abaixo de 3 s na criação de agendamentos.
+Cada medição seguiu o mesmo roteiro, automatizado por um \textit{script}: o ambiente era recriado do zero, media-se o tempo até a aplicação responder à verificação de saúde, inseria-se uma massa inicial de 20 agendamentos ativos, rodava-se um aquecimento descartado de 15 s e só então vinha a medição, de 30 s (60 s na rampa). Cada combinação foi repetida cinco vezes, alternando a ordem das configurações, e os resultados são apresentados como média com intervalo de confiança de 95\% (t de Student). Foram registrados a vazão, a taxa de falhas, a latência nos percentis 50, 95 e 99, o uso de CPU e memória e os tempos de construção e de subida. O percentil 95 (p95), tempo dentro do qual 95\% das requisições foram respondidas, é também a métrica do requisito da aplicação: p95 abaixo de 3 s na criação de agendamentos.
 
-Na condição principal, as arquiteturas receberam o mesmo orçamento: 2 núcleos de CPU e 2 GiB de memória, metade para o banco e metade para a aplicação. No monolito, essa metade fica com o único processo; no controle, 0,15 núcleo vai para o Nginx. Nos microsserviços, o núcleo foi repartido com a maior fatia para o agendamento, que concentra a carga: 0,35 para ele, 0,15 para o gateway, para clientes e para catálogo, 0,10 para autenticação e 0,05 para pagamentos e para notificações (Tabela~\ref{tab:benchmark}). Como essa divisão é uma escolha, e cotas pequenas podem penalizar os microsserviços por motivos alheios à arquitetura, os cenários de leitura, escrita e misto foram repetidos sem limites, com cada contêiner livre para usar os 12 núcleos lógicos da máquina. Todas as medições rodaram em um único computador (AMD Ryzen 5 5500, 16 GB de RAM, Arch Linux e Docker 29.10), que também executou o gerador de carga.
+Na condição principal, as arquiteturas receberam o mesmo orçamento: 2 núcleos de CPU e 2 GiB de memória, metade para o banco e metade para a aplicação. No monolito, essa metade fica com o único processo; no controle, 0,15 núcleo vai para o Nginx; nos microsserviços, 0,35 vai para o agendamento, que concentra a carga, 0,15 para o gateway, para clientes e para catálogo, 0,10 para autenticação e 0,05 para pagamentos e para notificações. Como essa divisão é uma escolha, e cotas pequenas podem penalizar os microsserviços por motivos alheios à arquitetura, os cenários de leitura, escrita e misto foram repetidos sem limites, com os 12 núcleos lógicos da máquina livres para cada contêiner. Tudo rodou em um único computador (AMD Ryzen 5 5500, 16 GB de RAM, Arch Linux e Docker 29.10), que também executou o gerador de carga.
 
-\begin{table*}[ht]
-    \centering
-    \caption{Parâmetros das medições de desempenho.}
-    \label{tab:benchmark}
-    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lc}
-        \toprule
-        Parâmetro & Valor \\
-        \midrule
-        Configurações & Monolito, monolito + gateway e microsserviços \\
-        Repetições por cenário & 5, com ordem alternada \\
-        Aquecimento / medição & 15 s / 30 s (rampa: 60 s) \\
-        Massa inicial & 20 agendamentos ativos \\
-        Leitura / escrita & 40 req/s constantes / 5 usuários \\
-        Misto & 10 usuários, 80\% leitura e 20\% escrita \\
-        Rampa & 10 a 1.000 agendamentos/s \\
-        Orçamento total & 2 CPUs e 2 GiB (banco: 1 CPU e 1 GiB) \\
-        \bottomrule
-    \end{tabular*}
-\end{table*}
+Três testes complementares mediram o que a vazão não mostra; neles, cada usuário lista os serviços, cria um agendamento e o cancela. Na escalabilidade, 50 usuários sem pausa usaram o sistema por dois minutos com uma a três instâncias da aplicação inteira, atrás do Nginx, no monolito, ou só do agendamento, nos microsserviços (0,85 e 0,35 núcleo por réplica). Na tolerância a falhas, o contêiner do módulo de pagamentos, que no monolito é a aplicação inteira, foi parado por 50 s sob a carga de 20 usuários. Na implantação, uma alteração no agendamento foi posta no ar enquanto a API era consultada a cada 100 ms. Nesses testes, a verificação de saúde dos contêineres usou o \texttt{wget}, mais leve que um processo do Node.js.
 
 \section{Conclusão}\label{sec:conclusao}
 
 \subsection{Resultados dos testes funcionais}
 
-Sem limites de recursos, as três configurações passaram em todos os testes de aceitação, e também passaram os testes unitários, o de paridade e os quatro de resiliência. Com o catálogo desligado, a criação de agendamentos respondeu com erro 503 em menos de três segundos, o cadastro de clientes seguiu funcionando e o sistema se normalizou assim que o serviço voltou. No monolito essa falha parcial não existe: ou a aplicação está no ar, ou não está.
+Sem limites de recursos, as três configurações passaram em todos os testes de aceitação, unitários, de paridade e de resiliência. Com o catálogo desligado, criar agendamentos falhou com erro 503 em menos de três segundos, o cadastro de clientes seguiu funcionando e tudo se normalizou na volta do serviço. No monolito, essa falha parcial não existe: ou a aplicação está no ar, ou não está.
 
-Com os limites da condição principal, porém, os microsserviços falharam no teste de concorrência nas três vezes em que ele foi executado. A regra estava correta. O problema surgiu na preparação, quando os 20 clientes são cadastrados ao mesmo tempo e o serviço de autenticação, com apenas 0,10 núcleo de CPU, não conseguiu calcular os \textit{hashes} das senhas dentro do prazo de dois segundos, devolvendo 503 para parte dos cadastros. O monolito, com um núcleo inteiro para todas as tarefas, passou sem dificuldade. O mesmo efeito obrigou a refazer uma repetição do cenário misto e a ampliar o tempo limite de preparação da rampa, ajustes que não alteram a fase de medição.
+Com os limites da condição principal, porém, os microsserviços falharam no teste de concorrência nas três vezes em que ele foi executado. A regra estava correta: na preparação, os 20 clientes são cadastrados ao mesmo tempo, e o serviço de autenticação, com apenas 0,10 núcleo, não calculou os \textit{hashes} das senhas dentro do prazo de dois segundos, devolvendo 503 para parte dos cadastros. O monolito, com um núcleo inteiro, passou sem dificuldade. O mesmo efeito obrigou a refazer uma repetição do cenário misto e a ampliar o prazo de preparação da rampa, ajustes que não alteram a medição.
 
 \subsection{Desempenho}
 
-A Tabela~\ref{tab:resultados} reúne os principais resultados. Com o mesmo orçamento de recursos, o monolito foi superior em todos os cenários com carga. Na escrita, processou 839 requisições por segundo, quase cinco vezes as 179 dos microsserviços, e o p95 da criação de agendamentos ficou em 35 ms, contra 94 ms. Na rampa, foram cerca de 700 contra 186 requisições por segundo, com p95 em torno de meio segundo contra 2,2 s. Todas as configurações atenderam ao requisito de p95 abaixo de 3 s, mas os microsserviços ficaram perto do limite.
+Com o mesmo orçamento, o monolito foi superior em todos os cenários com carga (Tabela~\ref{tab:resultados}). Na escrita, processou 839 requisições por segundo, quase cinco vezes as 179 dos microsserviços, com p95 da criação de agendamentos de 35 ms contra 94 ms. Na rampa, foram cerca de 700 contra 186 requisições por segundo, com p95 de meio segundo contra 2,2 s, perto do limite de 3 s do requisito.
 
 \begin{table*}[ht]
     \centering
@@ -190,25 +172,39 @@ A Tabela~\ref{tab:resultados} reúne os principais resultados. Com o mesmo orça
         Escrita: p95 da criação (ms) & 5,2 $\pm$ 0,2 & 5,5 $\pm$ 0,6 & 12,3 $\pm$ 3,9 \\
         Misto: vazão (req/s) & 333 $\pm$ 4 & 333 $\pm$ 3 & 318 $\pm$ 7 \\
         Misto: p95 (ms) & 69,5 $\pm$ 1,0 & 70,8 $\pm$ 0,6 & 68,6 $\pm$ 1,4 \\
+        \midrule
+        \multicolumn{4}{l}{\textit{Testes complementares (mesmo orçamento)}} \\
+        1 instância: vazão (req/s) & -- & 1.180 $\pm$ 178 & 293 $\pm$ 34 \\
+        2 instâncias: vazão (req/s) & -- & 1.076 $\pm$ 38 & 495 $\pm$ 54 \\
+        3 instâncias: vazão (req/s) & -- & 948 $\pm$ 57 & 477 $\pm$ 36 \\
+        Sem pagamentos: resto (\%) & 0 & -- & 100 \\
+        Pagamentos: volta (s) & 0,8 $\pm$ 0,0 & -- & 4,8 $\pm$ 0,4 \\
+        Implantação: API fora (s) & 0,45 $\pm$ 0,07 & -- & 0 \\
         \bottomrule
     \end{tabular*}
 \end{table*}
 
-O monolito com o Nginx à frente ficou muito próximo do monolito sozinho, com diferenças dentro da margem de variação, o que mostra que o salto pelo gateway custa pouco. O que pesou foi a forma como os recursos foram repartidos. Durante a escrita, o serviço de agendamento operou colado no seu teto de 0,35 núcleo, e os de catálogo e autenticação também atingiram as suas cotas, enquanto o banco de dados usava menos de um quinto da CPU disponível. No monolito, o núcleo da aplicação é aproveitado por qualquer parte do código que precise dele naquele instante; nos microsserviços, a CPU que sobra em um contêiner não pode ser emprestada a outro.
+O monolito com o Nginx à frente ficou muito próximo do monolito sozinho, o que mostra que o salto pelo gateway custa pouco. O que pesou foi a repartição dos recursos: na escrita, o agendamento operou colado no seu teto de 0,35 núcleo, e o catálogo e a autenticação também atingiram as suas cotas, enquanto o banco usava menos de um quinto da sua CPU. No monolito, o núcleo da aplicação serve a qualquer parte do código que precise dele naquele instante; nos microsserviços, a CPU que sobra em um contêiner não pode ser emprestada a outro.
 
-Sem limites, quando cada contêiner pode usar a máquina inteira, a distância diminui bastante. No cenário misto, as três configurações praticamente empataram, porque o tempo é dominado pela consulta da lista de agendamentos no banco, a mesma nas duas versões. Na escrita, o monolito ainda processou cerca de 80\% mais requisições, e a criação de um agendamento levou mais que o dobro do tempo nos microsserviços (12 ms contra 5 ms no p95). Essa é a parte que pertence à arquitetura: para criar um agendamento, o serviço precisa consultar os serviços de clientes e de catálogo pela rede, e cada chamada envolve serializar a mensagem, atravessar a rede do Docker e esperar a resposta, enquanto no monolito a mesma consulta é uma chamada de função.
+Sem limites, a distância diminui bastante. No cenário misto, as três configurações praticamente empataram, porque o tempo é dominado pela consulta da lista de agendamentos no banco, a mesma nas duas versões. Na escrita, o monolito ainda processou cerca de 80\% mais requisições, e o p95 da criação de um agendamento foi mais que o dobro nos microsserviços (12 ms contra 5 ms). Essa é a parte que pertence à arquitetura: para criar um agendamento, o serviço consulta clientes e catálogo pela rede, o que exige serializar a mensagem, atravessar a rede do Docker e esperar a resposta, enquanto no monolito basta uma chamada de função.
 
-O custo da versão distribuída aparece também fora das requisições. Ela roda em oito contêineres, contra dois do monolito, levou 23,6 s para ser construída sem \textit{cache}, contra 2,9 s, e demorou 14,8 s para ficar pronta na condição principal, contra 3,2 s, porque cada serviço só inicia depois que as suas dependências estão saudáveis. No cenário misto sem limites, usou 418 MiB de memória, contra 184 MiB, já que cada serviço carrega um processo Node.js completo.
+O custo da versão distribuída aparece também fora das requisições. Ela roda em oito contêineres, contra dois, levou 23,6 s para ser construída sem \textit{cache}, contra 2,9 s, e 14,8 s para ficar pronta, contra 3,2 s, porque cada serviço só inicia depois que as suas dependências estão saudáveis. No cenário misto sem limites, usou 418 MiB de memória, contra 184 MiB, já que cada serviço carrega um processo Node.js completo.
+
+\subsection{Escalabilidade, falhas e implantação}
+
+Nos testes complementares, réplicas do monolito não aumentaram a vazão, porque o gargalo era o banco de dados, acima de 90\% do seu núcleo, e não a aplicação. Nos microsserviços, uma segunda instância do agendamento, antes a 89\% da cota, elevou a vazão em 69\%, e a terceira não ajudou, porque o limite passou para o catálogo. Escalar só o serviço sobrecarregado funcionou, mas não compensou a diferença: com duas instâncias, os microsserviços atenderam menos da metade das requisições do monolito com uma.
+
+Com o módulo de pagamentos fora do ar, o monolito parou por inteiro; nos microsserviços, só a consulta de pagamentos falhou. Na volta, o monolito respondeu em menos de um segundo, e o serviço de pagamentos, com 0,05 núcleo, em quase cinco. Na implantação, as duas versões levaram cerca de 1,5 s, mas só o monolito ficou fora do ar, por 0,45 s.
 
 \subsection{Limitações}
 
-Todos os contêineres rodaram em uma única máquina, então a comunicação entre os serviços nunca saiu do computador; com os serviços em máquinas diferentes, cada chamada pela rede custaria mais. O gerador de carga e outros contêineres, sem relação com o experimento, dividiram a máquina com a aplicação. Outra divisão das cotas produziria números diferentes na condição principal. A aplicação é pequena, e o monolito modular leva vantagem diante de um monolito típico. Por fim, a escalabilidade independente de serviços, uma das vantagens mais citadas dos microsserviços, não foi avaliada, e a suíte de aceitação cobre menos da metade dos casos de teste previstos.
+Todos os contêineres rodaram em uma única máquina, então a comunicação entre os serviços nunca saiu do computador; em máquinas diferentes, cada chamada pela rede custaria mais. O gerador de carga e outros contêineres dividiram a máquina com a aplicação. Outra divisão das cotas produziria números diferentes. A aplicação é pequena, e o monolito modular leva vantagem diante de um monolito típico. Na escalabilidade, o banco manteve um único núcleo. Por fim, a suíte de aceitação cobre menos da metade dos casos de teste previstos.
 
 \subsection{Considerações finais}
 
-Para uma aplicação do porte da barbearia, o monolito se mostrou a opção mais vantajosa: foi mais rápido em todos os cenários com carga, consumiu menos memória, ficou pronto em menos tempo e deu menos trabalho para ser construído e posto em funcionamento. Com recursos limitados, a maior perda dos microsserviços veio de repartir a mesma CPU entre vários processos, e não da rede. Em troca, eles entregaram o que prometem: quando um serviço caiu, o resto do sistema continuou atendendo.
+Para uma aplicação do porte da barbearia, o monolito se mostrou a opção mais vantajosa: foi mais rápido em todos os cenários com carga, consumiu menos memória, ficou pronto em menos tempo e deu menos trabalho para ser construído e posto em funcionamento. Com recursos limitados, a maior perda dos microsserviços veio de repartir a mesma CPU entre vários processos, e não da rede. Em troca, eles entregaram o que prometem: quando um serviço caiu, o resto do sistema continuou atendendo, e uma alteração entrou no ar sem interromper a API.
 
-Esses resultados estão de acordo com a recomendação de começar por um monolito e só dividi-lo quando o crescimento do sistema e da equipe justificar \cite{fowler:2015}. Para quem está começando, o experimento sugere ainda um caminho: como os módulos do monolito tinham fronteiras bem definidas, transformá-los em microsserviços exigiu trocar apenas a forma como eles se comunicam, sem reescrever as regras de negócio. Um monolito bem organizado desde o início não impede uma migração futura e pode torná-la bem mais simples.
+Esses resultados estão de acordo com a recomendação de começar por um monolito e só dividi-lo quando o crescimento do sistema e da equipe justificar \cite{fowler:2015}. Para quem está começando, o experimento sugere ainda um caminho: como os módulos do monolito tinham fronteiras bem definidas, transformá-los em microsserviços exigiu trocar apenas a forma como eles se comunicam, sem reescrever as regras de negócio. Um monolito bem organizado não impede uma migração futura e pode facilitá-la.
 
 \bibliographystyle{sbc}
 \bibliography{sbc-template}
